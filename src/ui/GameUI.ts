@@ -246,9 +246,11 @@ export class GameUI {
             for (const [tag, value] of Object.entries(effectResult.changes.tags)) {
               const tagName = this.getTagName(tag);
               if (Array.isArray(value)) {
-                this.showMessage(`${tagName}: ${value.join(', ')}`, 'info');
+                const labels = value.map(v => this.getTagValueLabel(tag, v));
+                this.showMessage(`${tagName}: ${labels.join(', ')}`, 'info');
               } else {
-                this.showMessage(`${tagName}: ${value}`, 'info');
+                const valueLabel = this.getTagValueLabel(tag, value as string);
+                this.showMessage(`${tagName}: ${valueLabel}`, 'info');
               }
             }
           }
@@ -287,13 +289,77 @@ export class GameUI {
    * 获取标签显示名称
    */
   private getTagName(tagId: string): string {
-    // 简单映射，后续可以从配置读取
     const nameMap: Record<string, string> = {
-      education: '教育',
+      life_stage: '人生阶段',
+      gender: '性别',
+      education: '学历',
       occupation: '职业',
+      marital_status: '婚姻状态',
+      traits: '性格特质',
+      skills: '技能',
+      achievements: '成就',
+      relationships: '关系',
       health_conditions: '健康状况',
     };
     return nameMap[tagId] || tagId;
+  }
+
+  /**
+   * 获取标签值的显示名称
+   */
+  private getTagValueLabel(tagId: string, value: string): string {
+    const valueMaps: Record<string, Record<string, string>> = {
+      life_stage: {
+        infant: '婴儿期',
+        child: '儿童期',
+        teenager: '青少年期',
+        young_adult: '青年期',
+        adult: '成年期',
+        middle_aged: '中年期',
+        elderly: '老年期',
+      },
+      gender: {
+        male: '男',
+        female: '女',
+      },
+      education: {
+        none: '未受教育',
+        elementary: '小学',
+        middle_school: '初中',
+        high_school: '高中',
+        bachelor: '本科',
+        master: '硕士',
+        phd: '博士',
+      },
+      occupation: {
+        unemployed: '无业',
+        student: '学生',
+        worker: '工人',
+        office_worker: '白领',
+        manager: '管理层',
+        entrepreneur: '企业家',
+        freelancer: '自由职业者',
+        retired: '退休',
+      },
+      marital_status: {
+        single: '单身',
+        dating: '恋爱中',
+        engaged: '已订婚',
+        married: '已婚',
+        divorced: '离异',
+        widowed: '丧偶',
+      },
+      health_conditions: {
+        healthy: '健康',
+        cold: '感冒',
+        injured: '受伤',
+        chronic_disease: '慢性病',
+        disabled: '残疾',
+        terminal_illness: '绝症',
+      },
+    };
+
+    return valueMaps[tagId]?.[value] || value;
   }
 
   /**
