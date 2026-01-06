@@ -1,0 +1,545 @@
+{
+  "gameId": "life_simulator",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "人生模拟器",
+    "description": "一个基于事件驱动的泛用人生模拟器",
+    "author": "NewLife Team"
+  },
+
+  "timeConfig": {
+    "timeUnit": "year",
+    "timeUnitLabel": "岁",
+    "startTime": 0,
+    "endTime": 100,
+    "timeDisplayFormat": "{time}岁"
+  },
+
+  "entitySchema": {
+    "attributes": [
+      {
+        "id": "age",
+        "name": "年龄",
+        "type": "number",
+        "defaultValue": 0,
+        "minValue": 0,
+        "maxValue": 150,
+        "displayMode": "number",
+        "description": "角色的当前年龄",
+        "autoIncrement": {
+          "rate": 1,
+          "perTimeUnit": 1
+        }
+      },
+      {
+        "id": "health",
+        "name": "体质",
+        "type": "number",
+        "defaultValue": 50,
+        "minValue": 0,
+        "maxValue": 100,
+        "displayMode": "bar",
+        "description": "身体健康状况，影响寿命和疾病抵抗力",
+        "decay": {
+          "rate": -0.5,
+          "perTimeUnit": 1,
+          "startCondition": "age >= 40",
+          "accelerationRate": 1.1
+        }
+      },
+      {
+        "id": "intelligence",
+        "name": "智力",
+        "type": "number",
+        "defaultValue": 50,
+        "minValue": 0,
+        "maxValue": 100,
+        "displayMode": "bar",
+        "description": "学习能力和逻辑思维能力"
+      },
+      {
+        "id": "charisma",
+        "name": "魅力",
+        "type": "number",
+        "defaultValue": 50,
+        "minValue": 0,
+        "maxValue": 100,
+        "displayMode": "bar",
+        "description": "人际交往和社交能力"
+      },
+      {
+        "id": "strength",
+        "name": "力量",
+        "type": "number",
+        "defaultValue": 50,
+        "minValue": 0,
+        "maxValue": 100,
+        "displayMode": "bar",
+        "description": "身体力量和运动能力"
+      },
+      {
+        "id": "wealth",
+        "name": "财富",
+        "type": "number",
+        "defaultValue": 0,
+        "minValue": null,
+        "maxValue": null,
+        "displayMode": "number",
+        "description": "拥有的金钱和资产"
+      },
+      {
+        "id": "happiness",
+        "name": "快乐",
+        "type": "number",
+        "defaultValue": 60,
+        "minValue": 0,
+        "maxValue": 100,
+        "displayMode": "bar",
+        "description": "心理健康和生活满意度"
+      },
+      {
+        "id": "stress",
+        "name": "压力",
+        "type": "number",
+        "defaultValue": 20,
+        "minValue": 0,
+        "maxValue": 100,
+        "displayMode": "bar",
+        "description": "心理压力水平，过高会影响健康",
+        "warningThreshold": 80
+      },
+      {
+        "id": "reputation",
+        "name": "名望",
+        "type": "number",
+        "defaultValue": 0,
+        "minValue": 0,
+        "maxValue": 1000,
+        "displayMode": "number",
+        "description": "社会声望和知名度"
+      },
+      {
+        "id": "luck",
+        "name": "幸运",
+        "type": "number",
+        "defaultValue": 50,
+        "minValue": 0,
+        "maxValue": 100,
+        "displayMode": "hidden",
+        "description": "影响随机事件的倾向性"
+      }
+    ],
+
+    "tags": [
+      {
+        "id": "life_stage",
+        "name": "人生阶段",
+        "type": "exclusive",
+        "category": "core",
+        "validValues": [
+          "infant",
+          "child",
+          "teenager",
+          "young_adult",
+          "adult",
+          "middle_aged",
+          "elderly"
+        ],
+        "valueLabels": {
+          "infant": "婴儿期(0-3岁)",
+          "child": "儿童期(4-12岁)",
+          "teenager": "青少年期(13-17岁)",
+          "young_adult": "青年期(18-30岁)",
+          "adult": "成年期(31-50岁)",
+          "middle_aged": "中年期(51-65岁)",
+          "elderly": "老年期(65岁以上)"
+        },
+        "defaultValue": "infant",
+        "autoUpdate": {
+          "rules": [
+            {"condition": "age >= 0 && age <= 3", "value": "infant"},
+            {"condition": "age >= 4 && age <= 12", "value": "child"},
+            {"condition": "age >= 13 && age <= 17", "value": "teenager"},
+            {"condition": "age >= 18 && age <= 30", "value": "young_adult"},
+            {"condition": "age >= 31 && age <= 50", "value": "adult"},
+            {"condition": "age >= 51 && age <= 65", "value": "middle_aged"},
+            {"condition": "age >= 66", "value": "elderly"}
+          ]
+        }
+      },
+      {
+        "id": "gender",
+        "name": "性别",
+        "type": "exclusive",
+        "category": "core",
+        "validValues": ["male", "female"],
+        "valueLabels": {
+          "male": "男",
+          "female": "女"
+        },
+        "defaultValue": "male"
+      },
+      {
+        "id": "education",
+        "name": "学历",
+        "type": "exclusive",
+        "category": "achievement",
+        "validValues": [
+          "none",
+          "elementary",
+          "middle_school",
+          "high_school",
+          "bachelor",
+          "master",
+          "phd"
+        ],
+        "valueLabels": {
+          "none": "未受教育",
+          "elementary": "小学",
+          "middle_school": "初中",
+          "high_school": "高中",
+          "bachelor": "本科",
+          "master": "硕士",
+          "phd": "博士"
+        },
+        "defaultValue": "none"
+      },
+      {
+        "id": "occupation",
+        "name": "职业",
+        "type": "exclusive",
+        "category": "identity",
+        "validValues": [
+          "unemployed",
+          "student",
+          "worker",
+          "office_worker",
+          "manager",
+          "entrepreneur",
+          "freelancer",
+          "retired"
+        ],
+        "valueLabels": {
+          "unemployed": "无业",
+          "student": "学生",
+          "worker": "工人",
+          "office_worker": "白领",
+          "manager": "管理层",
+          "entrepreneur": "企业家",
+          "freelancer": "自由职业者",
+          "retired": "退休"
+        },
+        "defaultValue": "unemployed"
+      },
+      {
+        "id": "marital_status",
+        "name": "婚姻状态",
+        "type": "exclusive",
+        "category": "relationship",
+        "validValues": [
+          "single",
+          "dating",
+          "engaged",
+          "married",
+          "divorced",
+          "widowed"
+        ],
+        "valueLabels": {
+          "single": "单身",
+          "dating": "恋爱中",
+          "engaged": "已订婚",
+          "married": "已婚",
+          "divorced": "离异",
+          "widowed": "丧偶"
+        },
+        "defaultValue": "single"
+      },
+      {
+        "id": "traits",
+        "name": "性格特质",
+        "type": "stackable",
+        "category": "personality",
+        "validValues": [
+          "brave",
+          "cautious",
+          "optimistic",
+          "pessimistic",
+          "extrovert",
+          "introvert",
+          "ambitious",
+          "lazy",
+          "kind",
+          "selfish",
+          "creative",
+          "logical"
+        ],
+        "valueLabels": {
+          "brave": "勇敢",
+          "cautious": "谨慎",
+          "optimistic": "乐观",
+          "pessimistic": "悲观",
+          "extrovert": "外向",
+          "introvert": "内向",
+          "ambitious": "有野心",
+          "lazy": "懒惰",
+          "kind": "善良",
+          "selfish": "自私",
+          "creative": "有创造力",
+          "logical": "逻辑性强"
+        },
+        "maxCount": 5
+      },
+      {
+        "id": "skills",
+        "name": "技能",
+        "type": "stackable",
+        "category": "ability",
+        "validValues": [
+          "programming",
+          "design",
+          "management",
+          "sales",
+          "writing",
+          "music",
+          "art",
+          "sports",
+          "cooking",
+          "investing"
+        ],
+        "valueLabels": {
+          "programming": "编程",
+          "design": "设计",
+          "management": "管理",
+          "sales": "销售",
+          "writing": "写作",
+          "music": "音乐",
+          "art": "绘画",
+          "sports": "运动",
+          "cooking": "烹饪",
+          "investing": "投资理财"
+        },
+        "maxCount": 10
+      },
+      {
+        "id": "health_conditions",
+        "name": "健康状况",
+        "type": "stackable",
+        "category": "status",
+        "validValues": [
+          "healthy",
+          "cold",
+          "injured",
+          "chronic_disease",
+          "disabled",
+          "terminal_illness"
+        ],
+        "valueLabels": {
+          "healthy": "健康",
+          "cold": "感冒",
+          "injured": "受伤",
+          "chronic_disease": "慢性病",
+          "disabled": "残疾",
+          "terminal_illness": "绝症"
+        },
+        "defaultValue": ["healthy"]
+      }
+    ],
+
+    "resources": [
+      {
+        "id": "inventory",
+        "name": "物品栏",
+        "type": "collection",
+        "description": "拥有的物品",
+        "maxCapacity": 50
+      },
+      {
+        "id": "relationships",
+        "name": "人际关系",
+        "type": "map",
+        "description": "与NPC的关系值",
+        "valueType": "number",
+        "valueRange": {
+          "min": -100,
+          "max": 100
+        }
+      }
+    ]
+  },
+
+  "gameRules": {
+    "maxEventsPerTurn": 2,
+    "allowManualTimeAdvance": true,
+    "autoSave": true,
+    "autoSaveInterval": 5,
+    "allowPackDynamicLoading": true,
+    "eventSelectionMode": "weighted_random",
+    "deathConditions": [
+      {
+        "type": "attribute",
+        "attribute": "health",
+        "operator": "<=",
+        "value": 0,
+        "message": "由于健康耗尽而去世"
+      },
+      {
+        "type": "attribute",
+        "attribute": "age",
+        "operator": ">=",
+        "value": 100,
+        "probability": 0.8,
+        "message": "寿终正寝"
+      },
+      {
+        "type": "tag",
+        "tag": "health_conditions",
+        "operator": "has",
+        "value": "terminal_illness",
+        "probability": 0.5,
+        "message": "因重病去世"
+      }
+    ],
+    "criticalThresholds": {
+      "health": {
+        "critical": 20,
+        "warning": 40
+      },
+      "happiness": {
+        "critical": 10,
+        "warning": 30
+      },
+      "stress": {
+        "critical": 80,
+        "warning": 60
+      }
+    }
+  },
+
+  "defaultPacks": [
+    "core",
+    "modern-life"
+  ],
+
+  "endings": [
+    {
+      "endingId": "normal_death",
+      "name": "平凡一生",
+      "description": "你度过了平凡而充实的一生",
+      "condition": {
+        "operator": "AND",
+        "rules": [
+          {"type": "attribute", "attribute": "age", "operator": ">=", "value": 60},
+          {"type": "attribute", "attribute": "wealth", "operator": ">=", "value": 0}
+        ]
+      },
+      "priority": 1,
+      "unlockAchievement": null
+    },
+    {
+      "endingId": "wealthy_ending",
+      "name": "富甲一方",
+      "description": "你积累了巨额财富，成为了人生赢家",
+      "condition": {
+        "operator": "AND",
+        "rules": [
+          {"type": "attribute", "attribute": "wealth", "operator": ">=", "value": 1000000},
+          {"type": "attribute", "attribute": "age", "operator": ">=", "value": 40}
+        ]
+      },
+      "priority": 5,
+      "unlockAchievement": "billionaire"
+    },
+    {
+      "endingId": "lonely_death",
+      "name": "孤独终老",
+      "description": "你独自一人度过了晚年",
+      "condition": {
+        "operator": "AND",
+        "rules": [
+          {"type": "attribute", "attribute": "age", "operator": ">=", "value": 70},
+          {"type": "tag", "tag": "marital_status", "operator": "equals", "value": "single"}
+        ]
+      },
+      "priority": 3,
+      "unlockAchievement": null
+    },
+    {
+      "endingId": "early_death",
+      "name": "英年早逝",
+      "description": "你的人生过早地画上了句号",
+      "condition": {
+        "operator": "AND",
+        "rules": [
+          {"type": "attribute", "attribute": "age", "operator": "<", "value": 40}
+        ]
+      },
+      "priority": 2,
+      "unlockAchievement": null
+    }
+  ],
+
+  "achievements": [
+    {
+      "achievementId": "billionaire",
+      "name": "亿万富翁",
+      "description": "积累财富超过100万",
+      "icon": "💰",
+      "condition": {
+        "rules": [
+          {"type": "attribute", "attribute": "wealth", "operator": ">=", "value": 1000000}
+        ]
+      },
+      "points": 50
+    },
+    {
+      "achievementId": "phd_holder",
+      "name": "博士学位",
+      "description": "获得博士学位",
+      "icon": "🎓",
+      "condition": {
+        "rules": [
+          {"type": "tag", "tag": "education", "operator": "equals", "value": "phd"}
+        ]
+      },
+      "points": 30
+    },
+    {
+      "achievementId": "happy_family",
+      "name": "幸福家庭",
+      "description": "结婚并保持快乐度高于80",
+      "icon": "👨‍👩‍👧‍👦",
+      "condition": {
+        "operator": "AND",
+        "rules": [
+          {"type": "tag", "tag": "marital_status", "operator": "equals", "value": "married"},
+          {"type": "attribute", "attribute": "happiness", "operator": ">=", "value": 80}
+        ]
+      },
+      "points": 25
+    },
+    {
+      "achievementId": "centenarian",
+      "name": "百岁老人",
+      "description": "活到100岁",
+      "icon": "🎂",
+      "condition": {
+        "rules": [
+          {"type": "attribute", "attribute": "age", "operator": ">=", "value": 100}
+        ]
+      },
+      "points": 100
+    },
+    {
+      "achievementId": "jack_of_all_trades",
+      "name": "多才多艺",
+      "description": "掌握5种以上技能",
+      "icon": "🌟",
+      "condition": {
+        "rules": [
+          {"type": "tag", "tag": "skills", "operator": "count", "value": 5}
+        ]
+      },
+      "points": 40
+    }
+  ]
+}
