@@ -433,7 +433,8 @@
         ]
       },
       "priority": 1,
-      "unlockAchievement": null
+      "unlockAchievement": null,
+      "requiresDeath": true
     },
     {
       "endingId": "wealthy_ending",
@@ -447,7 +448,8 @@
         ]
       },
       "priority": 5,
-      "unlockAchievement": "billionaire"
+      "unlockAchievement": "billionaire",
+      "requiresDeath": true
     },
     {
       "endingId": "lonely_death",
@@ -461,7 +463,8 @@
         ]
       },
       "priority": 3,
-      "unlockAchievement": null
+      "unlockAchievement": null,
+      "requiresDeath": true
     },
     {
       "endingId": "early_death",
@@ -470,11 +473,13 @@
       "condition": {
         "operator": "AND",
         "rules": [
-          {"type": "attribute", "attribute": "age", "operator": "<", "value": 40}
+          {"type": "attribute", "attribute": "age", "operator": "<", "value": 40},
+          {"type": "attribute", "attribute": "age", "operator": ">", "value": 0}
         ]
       },
       "priority": 2,
-      "unlockAchievement": null
+      "unlockAchievement": null,
+      "requiresDeath": true
     }
   ],
 

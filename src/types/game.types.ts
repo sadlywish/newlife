@@ -156,6 +156,7 @@ export interface EndingDefinition {
   condition: Condition;
   priority: number;
   unlockAchievement?: string | null;
+  requiresDeath?: boolean; // 是否要求玩家已死亡才能触发此结局
 }
 
 /**

@@ -282,29 +282,37 @@ export class GameUI {
         // 检查游戏状态
         const status = this.game.getStatus();
         if (status === 'ended') {
-          this.showMessage('游戏已结束', 'info');
+          // 游戏已结束，检查并显示结局
+          const endings = this.game.checkEndings();
+          if (endings.length > 0) {
+            const names = endings.map((e) => e.name).join(', ');
+            this.showMessage(`🎬 ${names}`, 'success');
+          } else {
+            this.showMessage('游戏已结束', 'info');
+          }
           return;
         }
 
         // 推进时间
         this.game.advanceTime({ amount: 1 });
 
-        // 检查成就和结局
+        // 检查成就
         this.game.checkAchievements();
-        const endings = this.game.checkEndings();
-        if (endings.length > 0) {
-          const names = endings.map((e) => e.name).join(', ');
-          this.showMessage(`🎬 触发结局: ${names}`, 'success');
-          return;
-        }
 
         // 更新界面
         this.updateUI();
 
-        // 再次检查游戏状态（可能因为年龄或其他条件结束）
+        // 再次检查游戏状态（可能因为死亡导致游戏结束）
         const newStatus = this.game.getStatus();
         if (newStatus === 'ended') {
-          this.showMessage('游戏已结束', 'info');
+          // 游戏刚刚结束，检查并显示结局
+          const endings = this.game.checkEndings();
+          if (endings.length > 0) {
+            const names = endings.map((e) => e.name).join(', ');
+            this.showMessage(`🎬 ${names}`, 'success');
+          } else {
+            this.showMessage('游戏已结束', 'info');
+          }
           return;
         }
 
@@ -320,7 +328,13 @@ export class GameUI {
       // 如果10次后还是没有事件，检查是否因为死亡或其他原因
       const status = this.game.getStatus();
       if (status === 'ended') {
-        this.showMessage('游戏已结束', 'info');
+        const endings = this.game.checkEndings();
+        if (endings.length > 0) {
+          const names = endings.map((e) => e.name).join(', ');
+          this.showMessage(`🎬 ${names}`, 'success');
+        } else {
+          this.showMessage('游戏已结束', 'info');
+        }
       } else {
         this.showMessage('未找到可触发的事件，已自动推进时间', 'warning');
         // 继续尝试推进

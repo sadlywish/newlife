@@ -440,10 +440,16 @@ export class GameFacade {
    */
   checkEndings(): EndingDefinition[] {
     const triggered: EndingDefinition[] = [];
+    const isDead = !!this.state.metadata.deathReason;
 
     for (const ending of this.gameConfig.endings) {
       // 跳过已触发的结局
       if (this.state.unlocked.endings.has(ending.endingId)) {
+        continue;
+      }
+
+      // 如果结局要求死亡，但玩家未死亡，则跳过
+      if (ending.requiresDeath && !isDead) {
         continue;
       }
 
