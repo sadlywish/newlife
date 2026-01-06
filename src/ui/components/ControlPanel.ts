@@ -49,7 +49,6 @@ export class ControlPanel {
             class="control-button btn-next"
             id="btn-next"
             ${isPlaying ? '' : 'disabled'}
-            style="display: none;"
           >
             <span class="button-icon">▶️</span>
             <span class="button-label">继续</span>

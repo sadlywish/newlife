@@ -203,18 +203,24 @@ export class GameInitializer {
     packManager: PackManager,
     state: RuntimeState
   ): void {
+    console.log('[GameInitializer] 默认卡包列表:', gameConfig.defaultPacks);
+
     if (!gameConfig.defaultPacks || gameConfig.defaultPacks.length === 0) {
+      console.warn('[GameInitializer] 没有配置默认卡包！');
       return;
     }
 
     for (const packId of gameConfig.defaultPacks) {
       try {
+        console.log(`[GameInitializer] 尝试激活卡包: ${packId}`);
         const result = packManager.activatePack(packId, state, true); // force = true
         if (!result.success) {
-          console.warn(`Failed to activate default pack ${packId}: ${result.reason}`);
+          console.warn(`[GameInitializer] 激活卡包 ${packId} 失败: ${result.reason}`);
+        } else {
+          console.log(`[GameInitializer] 成功激活卡包: ${packId}`);
         }
       } catch (error) {
-        console.error(`Error activating default pack ${packId}:`, error);
+        console.error(`[GameInitializer] 激活卡包 ${packId} 出错:`, error);
       }
     }
   }
