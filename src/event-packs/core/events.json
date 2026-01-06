@@ -437,5 +437,99 @@
         }
       }
     ]
+  },
+
+  {
+    "eventId": "evt_core_004_daily_life",
+    "packId": "core",
+    "eventName": "平凡的一天",
+    "category": "random",
+    "priority": 10,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [0, 100]
+      },
+      "conditions": {},
+      "probability": {
+        "base": 1.0
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 0,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "平凡的一天",
+      "description": "这是平凡的一天，生活继续向前。"
+    },
+
+    "choices": [],
+
+    "defaultOutcome": {
+      "effects": [
+        {
+          "type": "modifyAttribute",
+          "attribute": "happiness",
+          "operator": "add",
+          "value": 1
+        }
+      ],
+      "nextEvent": null,
+      "checkEnding": false
+    }
+  },
+
+  {
+    "eventId": "evt_core_005_baby_growth",
+    "packId": "core",
+    "eventName": "婴儿成长",
+    "category": "milestone",
+    "priority": 5,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [0, 5]
+      },
+      "conditions": {},
+      "probability": {
+        "base": 0.8
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 1,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "婴儿成长",
+      "description": "你在父母的照顾下健康成长。"
+    },
+
+    "choices": [],
+
+    "defaultOutcome": {
+      "effects": [
+        {
+          "type": "modifyAttribute",
+          "attribute": "health",
+          "operator": "add",
+          "value": 2
+        },
+        {
+          "type": "modifyAttribute",
+          "attribute": "happiness",
+          "operator": "add",
+          "value": 5
+        }
+      ],
+      "nextEvent": null,
+      "checkEnding": false
+    }
   }
 ]

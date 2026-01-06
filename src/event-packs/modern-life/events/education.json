@@ -125,12 +125,83 @@
           "operator": "add",
           "value": 5
         }
-      ]
+      ],
+      "nextEvent": null,
+      "checkEnding": false
     }
   },
 
   {
-    "eventId": "evt_modern_edu_003_gaokao",
+    "eventId": "evt_modern_edu_003_high_school",
+    "packId": "modern-life",
+    "eventName": "升入高中",
+    "category": "milestone",
+    "priority": 2,
+
+    "trigger": {
+      "time": {
+        "type": "exact",
+        "exactValue": 15
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "tag",
+            "tag": "education",
+            "operator": "equals",
+            "value": "middle_school"
+          }
+        ]
+      },
+      "probability": {
+        "base": 1.0
+      },
+      "limits": {
+        "maxTriggers": 1,
+        "cooldown": 0,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "升入高中",
+      "description": "初中毕业了，你考入了高中，开始为高考做准备。",
+      "media": {
+        "image": null
+      }
+    },
+
+    "choices": [],
+
+    "defaultOutcome": {
+      "effects": [
+        {
+          "type": "modifyTag",
+          "operation": "set",
+          "tag": "education",
+          "value": "high_school"
+        },
+        {
+          "type": "modifyAttribute",
+          "attribute": "intelligence",
+          "operator": "add",
+          "value": 5
+        },
+        {
+          "type": "modifyAttribute",
+          "attribute": "stress",
+          "operator": "add",
+          "value": 10
+        }
+      ],
+      "nextEvent": null,
+      "checkEnding": false
+    }
+  },
+
+  {
+    "eventId": "evt_modern_edu_004_gaokao",
     "packId": "modern-life",
     "eventName": "高考",
     "category": "milestone",
@@ -369,7 +440,7 @@
   },
 
   {
-    "eventId": "evt_modern_edu_004_graduate",
+    "eventId": "evt_modern_edu_005_graduate",
     "packId": "modern-life",
     "eventName": "大学毕业",
     "category": "milestone",

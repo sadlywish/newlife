@@ -127,11 +127,18 @@ export class EventEngine {
       }
       outcome = choice.outcome;
     } else {
-      // 无选择事件，使用第一个选项的结果（如果存在）
+      // 无选择时的处理
       if (!event.choices || event.choices.length === 0) {
-        throw new Error(`Event ${event.eventId} has no choices and no choice was provided`);
+        // 使用defaultOutcome（如果存在）
+        if (event.defaultOutcome) {
+          outcome = event.defaultOutcome;
+        } else {
+          throw new Error(`Event ${event.eventId} has no choices and no defaultOutcome`);
+        }
+      } else {
+        // 有选项但未指定，使用第一个
+        outcome = event.choices[0]!.outcome;
       }
-      outcome = event.choices[0]!.outcome;
     }
 
     // 应用效果

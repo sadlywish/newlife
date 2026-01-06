@@ -251,8 +251,42 @@ export class GameUI {
         this.showMessage(`触发强制事件: ${event.eventName}`, 'info');
       }
     } else {
-      // 没有事件
+      // 没有事件时，自动推进时间直到有事件为止
       this.eventPanel.clearEvent();
+
+      // 延迟一点，然后自动推进时间
+      setTimeout(() => {
+        this.autoAdvanceUntilEvent();
+      }, 1000);
+    }
+  }
+
+  /**
+   * 自动推进时间直到找到事件
+   */
+  private autoAdvanceUntilEvent(): void {
+    try {
+      // 最多尝试推进5次，防止无限循环
+      for (let i = 0; i < 5; i++) {
+        // 推进时间
+        this.game.advanceTime({ amount: 1 });
+
+        // 更新界面
+        this.updateUI();
+
+        // 检查是否有事件
+        const { selectedEvents } = this.game.getAvailableEvents();
+        if (selectedEvents.length > 0) {
+          // 找到事件，显示它
+          this.checkAndShowEvents();
+          return;
+        }
+      }
+
+      // 如果5次后还是没有事件，显示提示
+      this.showMessage('未找到可触发的事件，已自动推进时间', 'warning');
+    } catch (error) {
+      console.error('Error in auto advance:', error);
     }
   }
 

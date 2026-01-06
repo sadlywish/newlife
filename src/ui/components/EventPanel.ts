@@ -38,7 +38,51 @@ export class EventPanel {
    */
   showEvent(event: EventDefinition): void {
     this.currentEvent = event;
+
+    // 如果事件没有选项，自动执行defaultOutcome
+    const choices = this.game.getEventChoices(event.eventId);
+    if (choices.length === 0) {
+      // 延迟执行，给UI一点时间渲染
+      setTimeout(() => {
+        this.executeDefaultOutcome();
+      }, 500);
+    }
+
     this.render();
+  }
+
+  /**
+   * 执行默认结果（用于无选项事件）
+   */
+  private executeDefaultOutcome(): void {
+    if (!this.currentEvent) return;
+
+    try {
+      // 执行事件（不传choiceId，让后端处理defaultOutcome）
+      const result = this.game.executeEvent(this.currentEvent.eventId);
+
+      // 通知事件已执行
+      if (this.onEventExecuted) {
+        this.onEventExecuted(result);
+      }
+
+      // 清除当前事件
+      this.clearEvent();
+    } catch (error) {
+      console.error('Failed to execute default outcome:', error);
+      // 静默失败，继续推进
+      this.clearEvent();
+      if (this.onEventExecuted) {
+        this.onEventExecuted({
+          eventId: this.currentEvent.eventId,
+          eventName: this.currentEvent.eventName,
+          packId: this.currentEvent.packId,
+          effects: 0,
+          checkEnding: false,
+          endSimulation: false,
+        });
+      }
+    }
   }
 
   /**

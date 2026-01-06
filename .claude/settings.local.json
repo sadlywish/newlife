@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git config:*)",
+      "Bash(python -c:*)",
+      "Bash(wc:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npm run build:*)",
+      "Bash(ls:*)",
+      "Bash(for file in *.ts)",
+      "Bash(do sed -i \"s/from ''@types''/from ''..\\\\/types\\\\/index.js''/g\" \"$file\")",
+      "Bash(done)",
+      "Bash(grep:*)",
+      "Bash(cat:*)",
+      "Bash(curl:*)",
+      "Bash(node:*)"
+    ]
+  }
+}

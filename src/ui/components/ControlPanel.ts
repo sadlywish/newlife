@@ -36,10 +36,12 @@ export class ControlPanel {
     this.container.innerHTML = `
       <div class="control-panel">
         <div class="control-group game-controls">
+          <!-- 下一步按钮已隐藏，系统会自动推进时间和事件 -->
           <button
             class="control-button btn-next"
             id="btn-next"
             ${isPlaying ? '' : 'disabled'}
+            style="display: none;"
           >
             <span class="button-icon">⏭</span>
             <span class="button-label">下一步</span>
