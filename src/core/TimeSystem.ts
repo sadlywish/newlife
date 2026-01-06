@@ -12,7 +12,7 @@ import {
   AttributeAutoIncrement,
 } from '../types/index.js';
 import { RuntimeState, DelayedEffectRecord, TimeAdvanceResult } from '../types/index.js';
-import { EffectApplicator } from './EffectApplicator';
+import { EffectApplicator } from './EffectApplicator.js';
 
 /**
  * 时间系统类

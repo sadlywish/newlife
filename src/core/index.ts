@@ -4,12 +4,12 @@
  */
 
 // 导出核心引擎类
-export { ConditionEvaluator } from './ConditionEvaluator';
-export { EffectApplicator } from './EffectApplicator';
-export { TimeSystem } from './TimeSystem';
-export { PackManager } from './PackManager';
-export { EventEngine } from './EventEngine';
-export type { EventExecutionResult, EventSelectionResult } from './EventEngine';
+export { ConditionEvaluator } from './ConditionEvaluator.js';
+export { EffectApplicator } from './EffectApplicator.js';
+export { TimeSystem } from './TimeSystem.js';
+export { PackManager } from './PackManager.js';
+export { EventEngine } from './EventEngine.js';
+export type { EventExecutionResult, EventSelectionResult } from './EventEngine.js';
 
 // 重新导出常用类型（方便使用）
 export type {

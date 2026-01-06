@@ -4,22 +4,22 @@
  */
 
 // 通用类型
-export * from './common.types';
+export * from './common.types.js';
 
 // 条件系统类型
-export * from './condition.types';
+export * from './condition.types.js';
 
 // 效果系统类型
-export * from './effect.types';
+export * from './effect.types.js';
 
 // 游戏配置类型
-export * from './game.types';
+export * from './game.types.js';
 
 // 事件系统类型
-export * from './event.types';
+export * from './event.types.js';
 
 // 卡包系统类型
-export * from './pack.types';
+export * from './pack.types.js';
 
 // 运行时状态类型
-export * from './state.types';
+export * from './state.types.js';

@@ -20,8 +20,8 @@ import {
   EventExecutionResult,
   EventSelectionResult,
 } from '../core/index.js';
-import { StateManager, SaveStorage } from './StateManager';
-import { GameInitializationResult } from './GameInitializer';
+import { StateManager, SaveStorage } from './StateManager.js';
+import { GameInitializationResult } from './GameInitializer.js';
 
 /**
  * 游戏状态

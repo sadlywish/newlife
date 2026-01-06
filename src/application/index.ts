@@ -4,22 +4,22 @@
  */
 
 // 导出应用层核心类
-export { StateManager } from './StateManager';
-export type { SaveStorage } from './StateManager';
+export { StateManager } from './StateManager.js';
+export type { SaveStorage } from './StateManager.js';
 
-export { GameInitializer } from './GameInitializer';
+export { GameInitializer } from './GameInitializer.js';
 export type {
   ConfigLoader,
   GameInitializationResult,
   GameInitializationConfig,
-} from './GameInitializer';
+} from './GameInitializer.js';
 
-export { GameFacade } from './GameFacade';
+export { GameFacade } from './GameFacade.js';
 export type {
   GameStatus,
   GameSession,
   AdvanceTimeOptions,
-} from './GameFacade';
+} from './GameFacade.js';
 
 // 重新导出核心引擎（方便使用）
 export {

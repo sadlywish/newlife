@@ -11,7 +11,7 @@ import {
 import { GameConfig } from '../types/index.js';
 import { RuntimeState } from '../types/index.js';
 import { EventDefinition } from '../types/index.js';
-import { ConditionEvaluator } from './ConditionEvaluator';
+import { ConditionEvaluator } from './ConditionEvaluator.js';
 
 /**
  * 卡包管理器类

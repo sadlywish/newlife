@@ -12,7 +12,7 @@ import {
   PackManager,
   EventEngine,
 } from '../core/index.js';
-import { StateManager } from './StateManager';
+import { StateManager } from './StateManager.js';
 
 /**
  * 配置加载器接口

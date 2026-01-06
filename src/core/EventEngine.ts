@@ -12,9 +12,9 @@ import {
 import { GameConfig } from '../types/index.js';
 import { RuntimeState, EventHistory } from '../types/index.js';
 import { Probability } from '../types/index.js';
-import { ConditionEvaluator } from './ConditionEvaluator';
-import { EffectApplicator } from './EffectApplicator';
-import { PackManager } from './PackManager';
+import { ConditionEvaluator } from './ConditionEvaluator.js';
+import { EffectApplicator } from './EffectApplicator.js';
+import { PackManager } from './PackManager.js';
 
 /**
  * 事件执行结果

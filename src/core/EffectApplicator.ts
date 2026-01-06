@@ -19,7 +19,7 @@ import {
   DeactivatePackEffect,
 } from '../types/index.js';
 import { RuntimeState, DelayedEffectRecord } from '../types/index.js';
-import { ConditionEvaluator } from './ConditionEvaluator';
+import { ConditionEvaluator } from './ConditionEvaluator.js';
 
 /**
  * 效果应用器类
