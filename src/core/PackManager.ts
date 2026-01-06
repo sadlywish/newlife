@@ -40,12 +40,9 @@ export class PackManager {
    * @param packs 卡包数据数组
    */
   loadPacks(packs: EventPack[]): void {
-    console.log(`[PackManager] 开始加载 ${packs.length} 个卡包`);
     for (const pack of packs) {
-      console.log(`[PackManager] 加载卡包: ${pack.packId} (${pack.metadata.name}), 包含 ${pack.events.length} 个事件`);
       this.loadPack(pack);
     }
-    console.log(`[PackManager] 卡包加载完成，共 ${this.loadedPacks.size} 个卡包`);
   }
 
   /**
@@ -268,20 +265,13 @@ export class PackManager {
     const events: EventDefinition[] = [];
     const activePacks = this.getActivePacks(state);
 
-    console.log('[PackManager] 已加载的卡包:', Array.from(this.loadedPacks.keys()));
-    console.log('[PackManager] 激活的卡包:', activePacks);
-
     for (const packId of activePacks) {
       const pack = this.loadedPacks.get(packId);
       if (pack) {
-        console.log(`[PackManager] 卡包 ${packId} 包含 ${pack.events.length} 个事件`);
         events.push(...pack.events);
-      } else {
-        console.warn(`[PackManager] 激活的卡包 ${packId} 未找到！`);
       }
     }
 
-    console.log('[PackManager] 总共获取到 ', events.length, '个事件');
     return events;
   }
 

@@ -168,33 +168,12 @@ export class EventEngine {
     const allEvents = this.packManager.getAllActiveEvents(state);
     const candidates: EventDefinition[] = [];
 
-    console.log('[EventEngine] 当前时间:', state.currentTime);
-    console.log('[EventEngine] 获取到的所有事件数量:', allEvents.length);
-    console.log('[EventEngine] 事件列表:', allEvents.map(e => `${e.eventId}(${e.eventName})`));
-
     for (const event of allEvents) {
-      const canTrigger = this.canTriggerEvent(event, state);
-      console.log(`[EventEngine] 检查事件 ${event.eventId}(${event.eventName}): ${canTrigger ? '✓可触发' : '✗不可触发'}`);
-      if (!canTrigger) {
-        // 详细检查为什么不能触发
-        const timeCheck = this.checkTimeTrigger(event.trigger.time, state);
-        const conditionCheck = event.trigger.conditions
-          ? this.conditionEvaluator.evaluate(event.trigger.conditions, state)
-          : true;
-        const limitCheck = this.checkTriggerLimits(event, state);
-        const mutexCheck = this.checkMutexGroup(event, state);
-        console.log(`  - 时间检查: ${timeCheck ? '✓' : '✗'}`);
-        console.log(`  - 条件检查: ${conditionCheck ? '✓' : '✗'}`);
-        console.log(`  - 限制检查: ${limitCheck ? '✓' : '✗'}`);
-        console.log(`  - 互斥检查: ${mutexCheck ? '✓' : '✗'}`);
-      }
-
-      if (canTrigger) {
+      if (this.canTriggerEvent(event, state)) {
         candidates.push(event);
       }
     }
 
-    console.log('[EventEngine] 候选事件数量:', candidates.length);
     return candidates;
   }
 
