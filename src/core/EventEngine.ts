@@ -84,6 +84,14 @@ export class EventEngine {
     // 获取所有可触发的事件
     const candidates = this.getCandidateEvents(state);
 
+    // 调试日志
+    console.log(`[事件选择] 时间: ${state.currentTime}, 年龄: ${state.entity.attributes.get('age')}, 候选事件数: ${candidates.length}`);
+    if (candidates.length > 0) {
+      console.log('[事件选择] 候选事件:', candidates.map(e => e.eventName).join(', '));
+    } else {
+      console.warn('[事件选择] 没有候选事件！可能原因：条件不符、冷却中、触发次数已达上限');
+    }
+
     if (candidates.length === 0) {
       return {
         selectedEvents: [],
@@ -95,6 +103,8 @@ export class EventEngine {
     // 根据配置的选择模式选择事件
     const maxEvents = this.gameConfig.gameRules.maxEventsPerTurn;
     const selectedEvents = this.selectByMode(candidates, state, maxEvents);
+
+    console.log(`[事件选择] 最终选中 ${selectedEvents.length} 个事件:`, selectedEvents.map(e => e.eventName).join(', '));
 
     return {
       selectedEvents,
