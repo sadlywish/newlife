@@ -10,10 +10,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     // 创建游戏 UI
     const gameUI = new GameUI({
-      gameConfigPath: '../src/configs/game.json',
+      gameConfigPath: 'configs/game.json',
       packPaths: [
-        '../src/event-packs/core/pack.json',
-        '../src/event-packs/modern-life/pack.json',
+        'event-packs/core/pack.json',
+        'event-packs/modern-life/pack.json',
       ],
       baseUrl: '',
       storageKey: 'newlife_save_',
