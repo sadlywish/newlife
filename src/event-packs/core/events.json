@@ -40,7 +40,7 @@
           }
         ]
       },
-      "probability": {
+      "weight": {
         "base": 0.1,
         "modifiers": [
           {
@@ -139,7 +139,7 @@
               "type": "random",
               "outcomes": [
                 {
-                  "probability": 0.3,
+                  "weight": 0.3,
                   "effects": [
                     {
                       "type": "modifyAttribute",
@@ -150,7 +150,7 @@
                   ]
                 },
                 {
-                  "probability": 0.7,
+                  "weight": 0.7,
                   "effects": [
                     {
                       "type": "delayed",
@@ -213,7 +213,7 @@
           }
         ]
       },
-      "probability": {
+      "weight": {
         "base": 0.05,
         "modifiers": [
           {
@@ -328,7 +328,7 @@
           }
         ]
       },
-      "probability": {
+      "weight": {
         "base": 0.8
       },
       "limits": {

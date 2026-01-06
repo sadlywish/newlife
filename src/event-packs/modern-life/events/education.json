@@ -28,7 +28,7 @@
           }
         ]
       },
-      "probability": {
+      "weight": {
         "base": 1.0
       },
       "limits": {
@@ -103,7 +103,7 @@
           }
         ]
       },
-      "probability": {
+      "weight": {
         "base": 1.0
       },
       "limits": {
@@ -172,7 +172,7 @@
           }
         ]
       },
-      "probability": {
+      "weight": {
         "base": 1.0
       },
       "limits": {
@@ -247,7 +247,7 @@
           }
         ]
       },
-      "probability": {
+      "weight": {
         "base": 1.0
       },
       "limits": {
@@ -498,7 +498,7 @@
           }
         ]
       },
-      "probability": {
+      "weight": {
         "base": 1.0
       },
       "limits": {
@@ -652,7 +652,7 @@
               "type": "random",
               "outcomes": [
                 {
-                  "probability": 0.3,
+                  "weight": 0.3,
                   "effects": [
                     {
                       "type": "modifyAttribute",
@@ -669,7 +669,7 @@
                   ]
                 },
                 {
-                  "probability": 0.5,
+                  "weight": 0.5,
                   "effects": [
                     {
                       "type": "modifyAttribute",
@@ -680,7 +680,7 @@
                   ]
                 },
                 {
-                  "probability": 0.2,
+                  "weight": 0.2,
                   "effects": [
                     {
                       "type": "modifyAttribute",

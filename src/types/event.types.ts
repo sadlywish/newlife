@@ -4,7 +4,7 @@
  */
 
 import { EventCategory, DynamicText, Media } from './common.types';
-import { Condition, Probability, Visibility, Enabled } from './condition.types';
+import { Condition, Probability, Weight, Visibility, Enabled } from './condition.types';
 import { Effect } from './effect.types';
 
 /**
@@ -37,7 +37,8 @@ export interface TriggerLimits {
 export interface EventTrigger {
   time: TimeTrigger;
   conditions?: Condition;
-  probability: Probability;
+  weight?: Weight;
+  probability?: Probability; // @deprecated 使用 weight 替代
   limits: TriggerLimits;
 }
 

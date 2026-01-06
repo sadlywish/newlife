@@ -11,7 +11,6 @@ import {
 } from '../types/index.js';
 import { GameConfig } from '../types/index.js';
 import { RuntimeState, EventHistory } from '../types/index.js';
-import { Probability } from '../types/index.js';
 import { EffectResult } from '../types/index.js';
 import { ConditionEvaluator } from './ConditionEvaluator.js';
 import { EffectApplicator } from './EffectApplicator.js';
@@ -307,8 +306,8 @@ export class EventEngine {
     state: RuntimeState,
     maxEvents: number
   ): EventDefinition[] {
-    // 计算每个事件的权重（概率）
-    const weights = candidates.map(event => this.calculateProbability(event.trigger.probability, state));
+    // 计算每个事件的权重
+    const weights = candidates.map(event => this.calculateWeight(event.trigger, state));
 
     const selected: EventDefinition[] = [];
     const remaining = [...candidates];
@@ -353,13 +352,20 @@ export class EventEngine {
   }
 
   /**
-   * 计算事件概率
+   * 计算事件权重
    */
-  private calculateProbability(probability: Probability, state: RuntimeState): number {
-    let finalProbability = probability.base;
+  private calculateWeight(trigger: any, state: RuntimeState): number {
+    // 支持新的 weight 字段或旧的 probability 字段（向后兼容）
+    const weightConfig = trigger.weight || trigger.probability;
 
-    if (probability.modifiers) {
-      for (const modifier of probability.modifiers) {
+    if (!weightConfig) {
+      return 1; // 默认权重为1
+    }
+
+    let finalWeight = weightConfig.base;
+
+    if (weightConfig.modifiers) {
+      for (const modifier of weightConfig.modifiers) {
         let conditionMet: boolean;
         if (typeof modifier.condition === 'string') {
           conditionMet = this.conditionEvaluator.evaluateExpression(modifier.condition, state);
@@ -368,12 +374,13 @@ export class EventEngine {
         }
 
         if (conditionMet) {
-          finalProbability *= modifier.multiplier;
+          finalWeight *= modifier.multiplier;
         }
       }
     }
 
-    return Math.max(0, Math.min(1, finalProbability));
+    // 权重必须为正数，不限制上限
+    return Math.max(0.001, finalWeight);
   }
 
   /**

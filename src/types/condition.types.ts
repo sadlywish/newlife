@@ -77,19 +77,35 @@ export interface Condition {
 }
 
 /**
- * 概率修正器
+ * 权重修正器
  */
-export interface ProbabilityModifier {
+export interface WeightModifier {
   condition: string | Condition;
   multiplier: number;
 }
 
 /**
- * 概率配置
+ * 权重配置
+ */
+export interface Weight {
+  base: number;
+  modifiers?: WeightModifier[];
+}
+
+/**
+ * @deprecated 使用 Weight 替代
  */
 export interface Probability {
   base: number;
   modifiers?: ProbabilityModifier[];
+}
+
+/**
+ * @deprecated 使用 WeightModifier 替代
+ */
+export interface ProbabilityModifier {
+  condition: string | Condition;
+  multiplier: number;
 }
 
 /**
