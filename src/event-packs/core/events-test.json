@@ -376,5 +376,955 @@
         }
       }
     ]
+  },
+
+  {
+    "eventId": "evt_test_004_shopping",
+    "packId": "core",
+    "eventName": "购物诱惑",
+    "category": "random",
+    "priority": 7,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [2000, 2100]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": ">=",
+            "value": 12
+          },
+          {
+            "type": "attribute",
+            "attribute": "wealth",
+            "operator": ">=",
+            "value": 500
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.3
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 2,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "购物诱惑",
+      "description": "你路过商场，看到心仪已久的商品正在打折。要买吗？"
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_buy_expensive",
+        "text": "买最好的（花费3000元，快乐+20，声望+5）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 3000
+              }
+            ]
+          },
+          "disabledText": "（财富不足3000元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 3000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 20
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "reputation",
+              "operator": "add",
+              "value": 5
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_buy_normal",
+        "text": "买性价比高的（花费1000元，快乐+10）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          "disabledText": "（财富不足1000元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 1000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 10
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_resist",
+        "text": "理性消费，不买（压力+5）",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 5
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "subtract",
+              "value": 3
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "eventId": "evt_test_005_travel",
+    "packId": "core",
+    "eventName": "旅行计划",
+    "category": "random",
+    "priority": 6,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [2000, 2100]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": ">=",
+            "value": 18
+          },
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": "<=",
+            "value": 70
+          },
+          {
+            "type": "attribute",
+            "attribute": "stress",
+            "operator": ">=",
+            "value": 40
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.2
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 5,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "旅行计划",
+      "description": "工作压力太大了，是时候出去散散心了。选择什么样的旅行？"
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_luxury",
+        "text": "豪华旅行（花费8000元，快乐+30，压力-30，健康+10）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 8000
+              }
+            ]
+          },
+          "disabledText": "（财富不足8000元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 8000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 30
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "subtract",
+              "value": 30
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "health",
+              "operator": "add",
+              "value": 10
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_budget",
+        "text": "经济型旅行（花费2000元，快乐+15，压力-15）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 2000
+              }
+            ]
+          },
+          "disabledText": "（财富不足2000元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 2000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 15
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "subtract",
+              "value": 15
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_cancel",
+        "text": "没钱旅行，在家休息（压力-5，快乐-5）",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "subtract",
+              "value": 5
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "subtract",
+              "value": 5
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "eventId": "evt_test_006_investment",
+    "packId": "core",
+    "eventName": "投资机会",
+    "category": "random",
+    "priority": 6,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [2000, 2100]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": ">=",
+            "value": 22
+          },
+          {
+            "type": "attribute",
+            "attribute": "wealth",
+            "operator": ">=",
+            "value": 5000
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.15
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 8,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "投资机会",
+      "description": "朋友向你推荐了一个投资项目。要投资吗？"
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_invest_large",
+        "text": "大额投资（投入10000元）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 10000
+              }
+            ]
+          },
+          "disabledText": "（财富不足10000元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 10000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 15
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "wealth",
+                      "operator": "add",
+                      "value": 30000
+                    },
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "happiness",
+                      "operator": "add",
+                      "value": 25
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": [
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "wealth",
+                      "operator": "add",
+                      "value": 12000
+                    },
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "happiness",
+                      "operator": "add",
+                      "value": 10
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": [
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "happiness",
+                      "operator": "subtract",
+                      "value": 20
+                    },
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "stress",
+                      "operator": "add",
+                      "value": 20
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_invest_small",
+        "text": "小额投资（投入5000元）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 5000
+              }
+            ]
+          },
+          "disabledText": "（财富不足5000元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 5000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 8
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "probability": 0.5,
+                  "effects": [
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "wealth",
+                      "operator": "add",
+                      "value": 12000
+                    },
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "happiness",
+                      "operator": "add",
+                      "value": 15
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.5,
+                  "effects": [
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "happiness",
+                      "operator": "subtract",
+                      "value": 10
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_decline_invest",
+        "text": "不参与投资",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "subtract",
+              "value": 5
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "eventId": "evt_test_007_volunteer",
+    "packId": "core",
+    "eventName": "志愿者活动",
+    "category": "random",
+    "priority": 7,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [2000, 2100]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": ">=",
+            "value": 15
+          },
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": "<=",
+            "value": 65
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.2
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 4,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "志愿者活动",
+      "description": "社区正在招募志愿者，参加公益活动。你会参加吗？"
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_volunteer_yes",
+        "text": "积极参与（快乐+15，声望+10，压力+5）",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 15
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "reputation",
+              "operator": "add",
+              "value": 10
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 5
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_volunteer_no",
+        "text": "没有时间",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "subtract",
+              "value": 3
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "eventId": "evt_test_008_competition",
+    "packId": "core",
+    "eventName": "竞赛机会",
+    "category": "random",
+    "priority": 6,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [2000, 2100]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": ">=",
+            "value": 12
+          },
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": "<=",
+            "value": 35
+          },
+          {
+            "type": "attribute",
+            "attribute": "intelligence",
+            "operator": ">=",
+            "value": 50
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.15
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 6,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "竞赛机会",
+      "description": "学校/单位正在举办知识竞赛，你要参加吗？"
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_compete",
+        "text": "参加竞赛",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 15
+            },
+            {
+              "type": "conditional",
+              "condition": {
+                "rules": [
+                  {
+                    "type": "attribute",
+                    "attribute": "intelligence",
+                    "operator": ">=",
+                    "value": 70
+                  }
+                ]
+              },
+              "trueEffects": [
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "reputation",
+                  "operator": "add",
+                  "value": 20
+                },
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "happiness",
+                  "operator": "add",
+                  "value": 25
+                },
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "wealth",
+                  "operator": "add",
+                  "value": 2000
+                }
+              ],
+              "falseEffects": [
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "happiness",
+                  "operator": "subtract",
+                  "value": 10
+                },
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "intelligence",
+                  "operator": "add",
+                  "value": 5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_skip_compete",
+        "text": "不参加",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "subtract",
+              "value": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "eventId": "evt_test_009_health_check",
+    "packId": "core",
+    "eventName": "体检通知",
+    "category": "random",
+    "priority": 6,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [2000, 2100]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": ">=",
+            "value": 25
+          },
+          {
+            "type": "attribute",
+            "attribute": "health",
+            "operator": "<=",
+            "value": 70
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.25
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 10,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "体检通知",
+      "description": "最近身体状况不太好，要不要去医院做个全面体检？"
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_full_check",
+        "text": "做全面体检（花费1500元，健康+15，压力-10）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 1500
+              }
+            ]
+          },
+          "disabledText": "（财富不足1500元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 1500
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "health",
+              "operator": "add",
+              "value": 15
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "subtract",
+              "value": 10
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 5
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_simple_check",
+        "text": "简单检查（花费500元，健康+8）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 500
+              }
+            ]
+          },
+          "disabledText": "（财富不足500元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 500
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "health",
+              "operator": "add",
+              "value": 8
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_ignore_health",
+        "text": "先不管了（压力+10）",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 10
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "health",
+              "operator": "subtract",
+              "value": 5
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "eventId": "evt_test_010_windfall_big",
+    "packId": "core",
+    "eventName": "意外惊喜",
+    "category": "random",
+    "priority": 8,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [2000, 2100]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": ">=",
+            "value": 18
+          },
+          {
+            "type": "attribute",
+            "attribute": "luck",
+            "operator": ">=",
+            "value": 70
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.05
+      },
+      "limits": {
+        "maxTriggers": 2,
+        "cooldown": 15,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "意外惊喜",
+      "description": "你收到一条中奖通知，竟然中了大奖！"
+    },
+
+    "choices": [],
+
+    "defaultOutcome": {
+      "effects": [
+        {
+          "type": "modifyAttribute",
+          "attribute": "wealth",
+          "operator": "add",
+          "value": 50000
+        },
+        {
+          "type": "modifyAttribute",
+          "attribute": "happiness",
+          "operator": "add",
+          "value": 40
+        },
+        {
+          "type": "modifyAttribute",
+          "attribute": "luck",
+          "operator": "add",
+          "value": 10
+        }
+      ],
+      "nextEvent": null,
+      "checkEnding": false
+    }
   }
 ]
