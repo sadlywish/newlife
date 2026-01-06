@@ -140,7 +140,7 @@ Failed to resolve module specifier "expr-eval"
 <script type="importmap">
 {
   "imports": {
-    "expr-eval": "https://cdn.jsdelivr.net/npm/expr-eval@2.0.2/dist/bundle.esm.js"
+    "expr-eval": "https://cdn.jsdelivr.net/npm/expr-eval@2.0.2/dist/index.mjs"
   }
 }
 </script>
@@ -161,7 +161,7 @@ Failed to resolve module specifier "expr-eval"
 
 ```javascript
 // 在构建脚本中添加
-const exprEvalSrc = 'node_modules/expr-eval/dist/bundle.esm.js';
+const exprEvalSrc = 'node_modules/expr-eval/dist/index.mjs';
 const exprEvalDest = 'dist/vendor/expr-eval.js';
 copyFile(exprEvalSrc, exprEvalDest);
 ```
@@ -245,7 +245,7 @@ HTML → CSS + main.js
   <script type="importmap">
   {
     "imports": {
-      "expr-eval": "https://cdn.jsdelivr.net/npm/expr-eval@2.0.2/dist/bundle.esm.js"
+      "expr-eval": "https://cdn.jsdelivr.net/npm/expr-eval@2.0.2/dist/index.mjs"
     }
   }
   </script>
@@ -268,7 +268,7 @@ npm run serve
 
 1. **添加完整性检查（SRI）**
    ```html
-   "expr-eval": "https://cdn.jsdelivr.net/npm/expr-eval@2.0.2/dist/bundle.esm.js"
+   "expr-eval": "https://cdn.jsdelivr.net/npm/expr-eval@2.0.2/dist/index.mjs"
    ```
    使用 subresource integrity 确保 CDN 文件未被篡改
 
