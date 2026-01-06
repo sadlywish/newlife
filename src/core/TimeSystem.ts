@@ -46,6 +46,9 @@ export class TimeSystem {
     // 应用标签自动更新
     this.applyTagAutoUpdates(state);
 
+    // 检查死亡条件
+    this.checkDeathConditions(state);
+
     return {
       currentTime: state.currentTime,
       events: [], // 事件由EventEngine处理
@@ -247,6 +250,65 @@ export class TimeSystem {
     } catch (error) {
       console.error(`Failed to evaluate condition expression: ${expression}`, error);
       return false;
+    }
+  }
+
+  /**
+   * 检查死亡条件
+   * @param state 运行时状态
+   */
+  private checkDeathConditions(state: RuntimeState): void {
+    const deathConditions = this.gameConfig.gameRules.deathConditions;
+    if (!deathConditions || deathConditions.length === 0) return;
+
+    for (const condition of deathConditions) {
+      let shouldDie = false;
+
+      // 检查条件类型
+      if (condition.type === 'attribute' && condition.attribute && condition.value !== undefined) {
+        const attrValue = state.entity.attributes.get(condition.attribute) || 0;
+        shouldDie = this.evaluateOperator(attrValue, condition.operator || '==', condition.value);
+      } else if (condition.type === 'tag' && condition.tag) {
+        const tagValue = state.entity.tags.get(condition.tag);
+        if (condition.operator === 'has' && condition.value) {
+          shouldDie = Array.isArray(tagValue) && tagValue.includes(condition.value as string);
+        } else if (condition.operator === 'equals') {
+          shouldDie = tagValue === condition.value;
+        }
+      }
+
+      // 如果条件满足，检查概率
+      if (shouldDie) {
+        const probability = condition.probability !== undefined ? condition.probability : 1.0;
+        if (Math.random() < probability) {
+          // 触发死亡
+          state.metadata.deathReason = condition.message || '死亡';
+          console.log(`Death triggered: ${condition.message}`);
+          // 不在这里直接结束游戏，让GameFacade处理
+          break;
+        }
+      }
+    }
+  }
+
+  /**
+   * 评估操作符
+   */
+  private evaluateOperator(value: number, operator: string, target: number): boolean {
+    switch (operator) {
+      case '<=':
+        return value <= target;
+      case '>=':
+        return value >= target;
+      case '<':
+        return value < target;
+      case '>':
+        return value > target;
+      case '==':
+      case 'equals':
+        return value === target;
+      default:
+        return false;
     }
   }
 

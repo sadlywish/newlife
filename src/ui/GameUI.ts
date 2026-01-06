@@ -235,6 +235,17 @@ export class GameUI {
    * 检查并显示事件
    */
   private checkAndShowEvents(): void {
+    // 检查游戏是否已结束
+    const status = this.game.getStatus();
+    if (status === 'ended') {
+      const state = this.game.getState();
+      const deathReason = state.metadata.deathReason;
+      if (deathReason) {
+        this.showMessage(`💀 ${deathReason}`, 'error');
+      }
+      return;
+    }
+
     // 如果已经有事件在显示，不要覆盖
     if (this.eventPanel.getCurrentEvent()) {
       return;
@@ -266,13 +277,36 @@ export class GameUI {
    */
   private autoAdvanceUntilEvent(): void {
     try {
-      // 最多尝试推进5次，防止无限循环
-      for (let i = 0; i < 5; i++) {
+      // 最多尝试推进10次，防止无限循环
+      for (let i = 0; i < 10; i++) {
+        // 检查游戏状态
+        const status = this.game.getStatus();
+        if (status === 'ended') {
+          this.showMessage('游戏已结束', 'info');
+          return;
+        }
+
         // 推进时间
         this.game.advanceTime({ amount: 1 });
 
+        // 检查成就和结局
+        this.game.checkAchievements();
+        const endings = this.game.checkEndings();
+        if (endings.length > 0) {
+          const names = endings.map((e) => e.name).join(', ');
+          this.showMessage(`🎬 触发结局: ${names}`, 'success');
+          return;
+        }
+
         // 更新界面
         this.updateUI();
+
+        // 再次检查游戏状态（可能因为年龄或其他条件结束）
+        const newStatus = this.game.getStatus();
+        if (newStatus === 'ended') {
+          this.showMessage('游戏已结束', 'info');
+          return;
+        }
 
         // 检查是否有事件
         const { selectedEvents } = this.game.getAvailableEvents();
@@ -283,10 +317,20 @@ export class GameUI {
         }
       }
 
-      // 如果5次后还是没有事件，显示提示
-      this.showMessage('未找到可触发的事件，已自动推进时间', 'warning');
+      // 如果10次后还是没有事件，检查是否因为死亡或其他原因
+      const status = this.game.getStatus();
+      if (status === 'ended') {
+        this.showMessage('游戏已结束', 'info');
+      } else {
+        this.showMessage('未找到可触发的事件，已自动推进时间', 'warning');
+        // 继续尝试推进
+        setTimeout(() => {
+          this.autoAdvanceUntilEvent();
+        }, 1500);
+      }
     } catch (error) {
       console.error('Error in auto advance:', error);
+      this.showMessage(`推进时间出错: ${error}`, 'error');
     }
   }
 

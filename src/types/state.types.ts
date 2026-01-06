@@ -54,6 +54,7 @@ export interface SaveMetadata {
   achievementsUnlocked: number;
   lastSavedAt?: number;
   saveVersion?: string;
+  deathReason?: string; // 死亡原因（如果已死亡）
 }
 
 /**

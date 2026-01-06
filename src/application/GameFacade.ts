@@ -195,6 +195,11 @@ export class GameFacade {
     // 自动检查卡包激活/停用条件
     this.packManager.autoCheckPackConditions(this.state);
 
+    // 检查是否因为死亡而结束游戏
+    if (this.state.metadata.deathReason) {
+      this.endGame();
+    }
+
     // 检查是否到达游戏结束时间
     if (this.timeSystem.isGameEnded(this.state)) {
       this.endGame();
