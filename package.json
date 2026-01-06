@@ -1,0 +1,41 @@
+{
+  "name": "newlife-simulator",
+  "version": "1.0.0",
+  "description": "一个基于事件驱动的泛用人生模拟器",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "validate:config": "ts-node scripts/validate-config.ts",
+    "validate:events": "ts-node scripts/validate-events.ts",
+    "lint": "eslint src --ext .ts,.tsx",
+    "format": "prettier --write \"src/**/*.{ts,tsx,json}\""
+  },
+  "keywords": [
+    "life-simulator",
+    "event-driven",
+    "game-engine",
+    "typescript"
+  ],
+  "author": "NewLife Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "expr-eval": "^2.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
