@@ -254,29 +254,22 @@ export class GameUI {
     const { selectedEvents, forcedEvent } = this.game.getAvailableEvents();
 
     if (selectedEvents.length > 0) {
-      // 显示第一个事件
       const event = selectedEvents[0]!;
-
-      // 检查事件是否有选项
       const choices = this.game.getEventChoices(event.eventId);
 
       if (choices.length === 0) {
-        // 无选项事件，自动执行并继续
+        // 无选项事件：执行并显示，但不自动推进到下一个事件
         try {
           this.game.executeEvent(event.eventId);
           this.showMessage(event.eventName, 'info');
-
-          // 更新界面
           this.updateUI();
-
-          // 继续检查下一个事件
-          this.checkAndShowEvents();
+          // 不再递归调用 checkAndShowEvents()，等待用户点击"继续"按钮
         } catch (error) {
           console.error('Error executing event:', error);
           this.showMessage(`执行事件失败: ${error}`, 'error');
         }
       } else {
-        // 有选项的事件，显示给用户选择
+        // 有选项的事件：显示给用户选择
         this.eventPanel.showEvent(event);
 
         if (forcedEvent) {
