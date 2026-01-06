@@ -143,6 +143,14 @@ export class GameUI {
 
       // 检查并显示新事件
       this.checkAndShowEvents();
+
+      // 调试信息：显示当前激活的卡包和可用事件数
+      const activePacks = this.game.getActivePacks();
+      const eventResult = this.game.getAvailableEvents();
+      console.log('[DEBUG] 当前年龄:', this.game.getAttribute('age'));
+      console.log('[DEBUG] 激活的卡包:', activePacks);
+      console.log('[DEBUG] 候选事件数量:', eventResult.candidateCount);
+      console.log('[DEBUG] 选中的事件:', eventResult.selectedEvents.map(e => e.eventName));
     } catch (error) {
       console.error('Error in next step:', error);
       this.showMessage(`推进时间失败: ${error}`, 'error');

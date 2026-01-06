@@ -49,6 +49,7 @@ export class ControlPanel {
             class="control-button btn-next"
             id="btn-next"
             ${isPlaying ? '' : 'disabled'}
+            style="display: none;"
           >
             <span class="button-icon">▶️</span>
             <span class="button-label">继续</span>
@@ -58,6 +59,7 @@ export class ControlPanel {
             class="control-button btn-pause"
             id="btn-pause"
             ${isPlaying ? '' : 'disabled'}
+            style="display: none;"
           >
             <span class="button-icon">${isPlaying ? '⏸️' : '▶️'}</span>
             <span class="button-label">${isPlaying ? '暂停' : '继续'}</span>
