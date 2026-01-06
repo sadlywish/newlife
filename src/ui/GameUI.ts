@@ -119,10 +119,13 @@ export class GameUI {
       // 推进时间
       const result = this.game.advanceTime({ amount: 1 });
 
-      this.showMessage(
-        `时间推进到 ${this.game.formatTime()}，触发了 ${result.delayedEffectsTriggered} 个延迟效果`,
-        'info'
-      );
+      // 只在有延迟效果触发时显示
+      if (result.delayedEffectsTriggered > 0) {
+        this.showMessage(
+          `时间推进到 ${this.game.formatTime()}，触发了 ${result.delayedEffectsTriggered} 个延迟效果`,
+          'info'
+        );
+      }
 
       // 检查成就
       const achievements = this.game.checkAchievements();
@@ -219,16 +222,78 @@ export class GameUI {
    * 事件执行后的回调
    */
   private onEventExecuted(result: any): void {
-    this.showMessage(
-      `事件 "${result.eventName}" 已执行，应用了 ${result.effects} 个效果`,
-      'info'
-    );
+    // 显示选择结果
+    if (result.choiceText) {
+      this.showMessage(`你选择了: ${result.choiceText}`, 'info');
+    }
+
+    // 详细显示每个效果变化
+    if (result.effectResults && result.effectResults.length > 0) {
+      result.effectResults.forEach((effectResult: any) => {
+        if (effectResult.success && effectResult.changes) {
+          // 显示属性变化
+          if (effectResult.changes.attributes) {
+            for (const [attr, value] of Object.entries(effectResult.changes.attributes)) {
+              const numValue = value as number;
+              const sign = numValue >= 0 ? '+' : '';
+              const attrName = this.getAttributeName(attr);
+              this.showMessage(`${attrName} ${sign}${numValue}`, numValue >= 0 ? 'success' : 'warning');
+            }
+          }
+
+          // 显示标签变化
+          if (effectResult.changes.tags) {
+            for (const [tag, value] of Object.entries(effectResult.changes.tags)) {
+              const tagName = this.getTagName(tag);
+              if (Array.isArray(value)) {
+                this.showMessage(`${tagName}: ${value.join(', ')}`, 'info');
+              } else {
+                this.showMessage(`${tagName}: ${value}`, 'info');
+              }
+            }
+          }
+        }
+      });
+    }
 
     // 更新界面
     this.updateUI();
 
     // 检查并显示下一个事件
     this.checkAndShowEvents();
+  }
+
+  /**
+   * 获取属性显示名称
+   */
+  private getAttributeName(attrId: string): string {
+    // 简单映射，后续可以从配置读取
+    const nameMap: Record<string, string> = {
+      health: '健康',
+      happiness: '快乐',
+      intelligence: '智力',
+      strength: '力量',
+      charisma: '魅力',
+      wealth: '财富',
+      stress: '压力',
+      reputation: '声望',
+      luck: '幸运',
+      age: '年龄',
+    };
+    return nameMap[attrId] || attrId;
+  }
+
+  /**
+   * 获取标签显示名称
+   */
+  private getTagName(tagId: string): string {
+    // 简单映射，后续可以从配置读取
+    const nameMap: Record<string, string> = {
+      education: '教育',
+      occupation: '职业',
+      health_conditions: '健康状况',
+    };
+    return nameMap[tagId] || tagId;
   }
 
   /**

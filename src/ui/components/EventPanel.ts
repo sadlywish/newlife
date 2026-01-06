@@ -10,6 +10,7 @@ export class EventPanel {
   private container: HTMLElement;
   private game: GameFacade;
   private currentEvent: EventDefinition | null = null;
+  private selectedChoiceId: string | null = null;
   private onEventExecuted?: (result: EventExecutionResult) => void;
 
   constructor(
@@ -38,6 +39,7 @@ export class EventPanel {
    */
   showEvent(event: EventDefinition): void {
     this.currentEvent = event;
+    this.selectedChoiceId = null;
     this.render();
   }
 
@@ -46,6 +48,7 @@ export class EventPanel {
    */
   clearEvent(): void {
     this.currentEvent = null;
+    this.selectedChoiceId = null;
     this.render();
   }
 
@@ -101,6 +104,20 @@ export class EventPanel {
       return '';
     }
 
+    // 如果已经选择了选项，显示选择结果
+    if (this.selectedChoiceId) {
+      const selectedChoice = choices.find(c => c.choiceId === this.selectedChoiceId);
+      if (selectedChoice) {
+        return `
+          <div class="choice-result">
+            <div class="choice-result-label">你的选择：</div>
+            <div class="choice-result-text">${selectedChoice.text}</div>
+          </div>
+        `;
+      }
+    }
+
+    // 显示可选项
     return choices
       .map(choice => {
         const enabled = this.game.isChoiceEnabled(choice);
@@ -162,16 +179,19 @@ export class EventPanel {
     if (!this.currentEvent) return;
 
     try {
+      // 记录选择
+      this.selectedChoiceId = choiceId;
+
       // 执行事件
       const result = this.game.executeEvent(this.currentEvent.eventId, choiceId);
+
+      // 重新渲染以显示选择结果
+      this.render();
 
       // 通知事件已执行
       if (this.onEventExecuted) {
         this.onEventExecuted(result);
       }
-
-      // 清除当前事件
-      this.clearEvent();
     } catch (error) {
       console.error('Failed to execute event:', error);
       alert(`执行事件失败: ${error}`);

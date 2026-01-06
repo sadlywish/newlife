@@ -12,6 +12,7 @@ import {
 import { GameConfig } from '../types/index.js';
 import { RuntimeState, EventHistory } from '../types/index.js';
 import { Probability } from '../types/index.js';
+import { EffectResult } from '../types/index.js';
 import { ConditionEvaluator } from './ConditionEvaluator.js';
 import { EffectApplicator } from './EffectApplicator.js';
 import { PackManager } from './PackManager.js';
@@ -24,7 +25,9 @@ export interface EventExecutionResult {
   eventName: string;
   packId: string;
   choiceId?: string;
+  choiceText?: string;
   effects: number;
+  effectResults: EffectResult[];
   nextEvent?: string;
   checkEnding: boolean;
   endSimulation: boolean;
@@ -118,14 +121,16 @@ export class EventEngine {
       state.forcedEventQueue.splice(queueIndex, 1);
     }
 
-    // 获取事件结果
+    // 获取事件结果和选择文本
     let outcome: EventOutcome;
+    let choiceText: string | undefined = undefined;
     if (choiceId) {
       const choice = event.choices?.find(c => c.choiceId === choiceId);
       if (!choice) {
         throw new Error(`Choice ${choiceId} not found in event ${event.eventId}`);
       }
       outcome = choice.outcome;
+      choiceText = choice.text;
     } else {
       // 无选择时的处理
       if (!event.choices || event.choices.length === 0) {
@@ -154,7 +159,9 @@ export class EventEngine {
       eventName: event.eventName,
       packId: event.packId,
       choiceId,
+      choiceText,
       effects: effectResults.length,
+      effectResults,
       nextEvent: outcome.nextEvent || undefined,
       checkEnding: outcome.checkEnding || false,
       endSimulation: outcome.endSimulation || false,

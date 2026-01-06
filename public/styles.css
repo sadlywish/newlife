@@ -403,6 +403,26 @@ a {
   color: var(--error-color);
 }
 
+.choice-result {
+  padding: 1.5rem;
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(74, 144, 226, 0.1) 0%, rgba(85, 184, 147, 0.1) 100%);
+}
+
+.choice-result-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.choice-result-text {
+  font-size: 1.125rem;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
 .no-choices {
   text-align: center;
   color: var(--text-secondary);
@@ -521,12 +541,16 @@ a {
 .message-area {
   position: fixed;
   top: 80px;
-  right: 20px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 1000;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.5rem;
-  max-width: 400px;
+  max-width: 600px;
+  width: auto;
+  min-width: 300px;
 }
 
 .message {
@@ -661,9 +685,10 @@ a {
   }
 
   .message-area {
-    left: 10px;
-    right: 10px;
-    max-width: none;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 20px);
+    min-width: auto;
     top: 60px;
   }
 }
