@@ -261,6 +261,12 @@ export class GameUI {
     // 更新界面
     this.updateUI();
 
+    // 清除当前事件，允许显示下一个事件
+    this.eventPanel.clearEvent();
+
+    // 启用继续按钮
+    this.controlPanel.setNextButtonEnabled(true);
+
     // 检查并显示下一个事件
     this.checkAndShowEvents();
   }
@@ -402,6 +408,9 @@ export class GameUI {
       } else {
         // 有选项的事件：显示给用户选择
         this.eventPanel.showEvent(event);
+
+        // 禁用继续按钮，等待用户选择
+        this.controlPanel.setNextButtonEnabled(false);
 
         if (forcedEvent) {
           this.showMessage(`触发强制事件: ${event.eventName}`, 'info');

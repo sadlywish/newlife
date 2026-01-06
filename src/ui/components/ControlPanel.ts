@@ -156,6 +156,16 @@ export class ControlPanel {
   }
 
   /**
+   * 设置继续按钮的启用/禁用状态
+   */
+  setNextButtonEnabled(enabled: boolean): void {
+    const btnNext = this.container.querySelector('#btn-next') as HTMLButtonElement;
+    if (btnNext) {
+      btnNext.disabled = !enabled;
+    }
+  }
+
+  /**
    * 显示保存对话框
    */
   async showSaveDialog(): Promise<string | null> {
