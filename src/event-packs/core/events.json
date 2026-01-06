@@ -1,0 +1,441 @@
+[
+  {
+    "eventId": "evt_core_001_cold",
+    "packId": "core",
+    "eventName": "感冒了",
+    "category": "random",
+    "priority": 7,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [5, 90]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "health",
+            "operator": "<",
+            "value": 60
+          },
+          {
+            "type": "tag",
+            "tag": "health_conditions",
+            "operator": "notHas",
+            "value": "cold"
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.1,
+        "modifiers": [
+          {
+            "condition": "health < 40",
+            "multiplier": 2.0
+          }
+        ]
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 3,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "感冒了",
+      "description": "你感觉身体不太舒服，鼻塞、头痛，看来是感冒了。",
+      "media": {
+        "image": null
+      }
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_rest",
+        "text": "好好休息几天",
+        "visibility": {},
+        "enabled": {
+          "conditions": {},
+          "disabledText": null
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "health",
+              "operator": "add",
+              "value": 5
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": -5
+            },
+            {
+              "type": "modifyTag",
+              "operation": "add",
+              "tag": "health_conditions",
+              "value": "cold"
+            },
+            {
+              "type": "delayed",
+              "delay": 1,
+              "effects": [
+                {
+                  "type": "modifyTag",
+                  "operation": "remove",
+                  "tag": "health_conditions",
+                  "value": "cold"
+                },
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "health",
+                  "operator": "add",
+                  "value": 10
+                }
+              ]
+            }
+          ],
+          "nextEvent": null,
+          "checkEnding": false
+        }
+      },
+      {
+        "choiceId": "choice_ignore",
+        "text": "硬扛过去，继续工作",
+        "visibility": {},
+        "enabled": {},
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "health",
+              "operator": "add",
+              "value": -10
+            },
+            {
+              "type": "modifyTag",
+              "operation": "add",
+              "tag": "health_conditions",
+              "value": "cold"
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "probability": 0.3,
+                  "effects": [
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "health",
+                      "operator": "add",
+                      "value": -15
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "type": "delayed",
+                      "delay": 2,
+                      "effects": [
+                        {
+                          "type": "modifyTag",
+                          "operation": "remove",
+                          "tag": "health_conditions",
+                          "value": "cold"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "nextEvent": null,
+          "checkEnding": false
+        }
+      }
+    ],
+
+    "defaultOutcome": null
+  },
+
+  {
+    "eventId": "evt_core_002_windfall",
+    "packId": "core",
+    "eventName": "意外之财",
+    "category": "random",
+    "priority": 8,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [10, 80]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "luck",
+            "operator": ">=",
+            "value": 60
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.05,
+        "modifiers": [
+          {
+            "condition": "luck >= 80",
+            "multiplier": 2.0
+          }
+        ]
+      },
+      "limits": {
+        "maxTriggers": 3,
+        "cooldown": 5,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "意外之财",
+      "description": "你在路上捡到了一个钱包，里面有5000元现金。",
+      "media": {
+        "image": null
+      }
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_keep",
+        "text": "把钱留下",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "add",
+              "value": 5000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 10
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "luck",
+              "operator": "add",
+              "value": -5
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_return",
+        "text": "交给警察",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "reputation",
+              "operator": "add",
+              "value": 10
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 5
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "luck",
+              "operator": "add",
+              "value": 5
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "eventId": "evt_core_003_stress_relief",
+    "packId": "core",
+    "eventName": "压力过大",
+    "category": "milestone",
+    "priority": 3,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [15, 80]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "stress",
+            "operator": ">=",
+            "value": 70
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.8
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 2,
+        "mutexGroup": "stress_event"
+      }
+    },
+
+    "content": {
+      "title": "压力过大",
+      "description": "最近的压力让你感到非常疲惫，你需要找个方法放松一下。",
+      "dynamicText": {
+        "template": "你的压力值已经达到{stress}，急需减压。",
+        "variables": {
+          "stress": {
+            "type": "attribute",
+            "attribute": "stress"
+          }
+        }
+      }
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_vacation",
+        "text": "去度假放松（花费3000元）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 3000
+              }
+            ]
+          },
+          "disabledText": "（财富不足3000元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 3000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "subtract",
+              "value": 40
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 20
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "health",
+              "operator": "add",
+              "value": 10
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_exercise",
+        "text": "通过运动减压",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "subtract",
+              "value": 20
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "health",
+              "operator": "add",
+              "value": 5
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 10
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_ignore",
+        "text": "忍耐，继续工作",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 10
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "health",
+              "operator": "subtract",
+              "value": 10
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "subtract",
+              "value": 15
+            },
+            {
+              "type": "conditional",
+              "condition": {
+                "rules": [
+                  {
+                    "type": "attribute",
+                    "attribute": "stress",
+                    "operator": ">=",
+                    "value": 90
+                  }
+                ]
+              },
+              "trueEffects": [
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "health",
+                  "operator": "subtract",
+                  "value": 20
+                }
+              ],
+              "falseEffects": []
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,605 @@
+[
+  {
+    "eventId": "evt_modern_edu_001_elementary",
+    "packId": "modern-life",
+    "eventName": "入学",
+    "category": "milestone",
+    "priority": 2,
+
+    "trigger": {
+      "time": {
+        "type": "exact",
+        "exactValue": 6
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "tag",
+            "tag": "education",
+            "operator": "equals",
+            "value": "none"
+          }
+        ]
+      },
+      "probability": {
+        "base": 1.0
+      },
+      "limits": {
+        "maxTriggers": 1,
+        "cooldown": 0,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "入学",
+      "description": "到了上学的年纪，你背上小书包，开始了学生生涯。",
+      "media": {
+        "image": null
+      }
+    },
+
+    "choices": [],
+
+    "defaultOutcome": {
+      "effects": [
+        {
+          "type": "modifyTag",
+          "operation": "set",
+          "tag": "education",
+          "value": "elementary"
+        },
+        {
+          "type": "modifyTag",
+          "operation": "set",
+          "tag": "occupation",
+          "value": "student"
+        },
+        {
+          "type": "modifyAttribute",
+          "attribute": "happiness",
+          "operator": "add",
+          "value": 10
+        }
+      ],
+      "nextEvent": null,
+      "checkEnding": false
+    }
+  },
+
+  {
+    "eventId": "evt_modern_edu_002_middle_school",
+    "packId": "modern-life",
+    "eventName": "升入初中",
+    "category": "milestone",
+    "priority": 2,
+
+    "trigger": {
+      "time": {
+        "type": "exact",
+        "exactValue": 12
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "tag",
+            "tag": "education",
+            "operator": "equals",
+            "value": "elementary"
+          }
+        ]
+      },
+      "probability": {
+        "base": 1.0
+      },
+      "limits": {
+        "maxTriggers": 1,
+        "cooldown": 0,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "升入初中",
+      "description": "小学毕业了，你考入了当地的初中，开始了新的学习阶段。",
+      "media": {
+        "image": null
+      }
+    },
+
+    "choices": [],
+
+    "defaultOutcome": {
+      "effects": [
+        {
+          "type": "modifyTag",
+          "operation": "set",
+          "tag": "education",
+          "value": "middle_school"
+        },
+        {
+          "type": "modifyAttribute",
+          "attribute": "intelligence",
+          "operator": "add",
+          "value": 5
+        }
+      ]
+    }
+  },
+
+  {
+    "eventId": "evt_modern_edu_003_gaokao",
+    "packId": "modern-life",
+    "eventName": "高考",
+    "category": "milestone",
+    "priority": 1,
+
+    "trigger": {
+      "time": {
+        "type": "exact",
+        "exactValue": 18
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "tag",
+            "tag": "education",
+            "operator": "equals",
+            "value": "high_school"
+          }
+        ]
+      },
+      "probability": {
+        "base": 1.0
+      },
+      "limits": {
+        "maxTriggers": 1,
+        "cooldown": 0,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "高考",
+      "description": "人生的重要时刻到了，你即将参加高考。这场考试可能会改变你的命运。",
+      "dynamicText": {
+        "template": "你的智力值为{intelligence}，这会影响你的考试成绩。",
+        "variables": {
+          "intelligence": {
+            "type": "attribute",
+            "attribute": "intelligence"
+          }
+        }
+      }
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_normal_exam",
+        "text": "正常发挥",
+        "outcome": {
+          "effects": [
+            {
+              "type": "conditional",
+              "condition": {
+                "rules": [
+                  {
+                    "type": "attribute",
+                    "attribute": "intelligence",
+                    "operator": ">=",
+                    "value": 70
+                  }
+                ]
+              },
+              "trueEffects": [
+                {
+                  "type": "modifyTag",
+                  "operation": "set",
+                  "tag": "education",
+                  "value": "bachelor"
+                },
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "happiness",
+                  "operator": "add",
+                  "value": 20
+                },
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "reputation",
+                  "operator": "add",
+                  "value": 15
+                }
+              ],
+              "falseEffects": [
+                {
+                  "type": "conditional",
+                  "condition": {
+                    "rules": [
+                      {
+                        "type": "attribute",
+                        "attribute": "intelligence",
+                        "operator": ">=",
+                        "value": 40
+                      }
+                    ]
+                  },
+                  "trueEffects": [
+                    {
+                      "type": "modifyTag",
+                      "operation": "set",
+                      "tag": "education",
+                      "value": "bachelor"
+                    },
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "happiness",
+                      "operator": "add",
+                      "value": 10
+                    }
+                  ],
+                  "falseEffects": [
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "happiness",
+                      "operator": "subtract",
+                      "value": 20
+                    },
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "stress",
+                      "operator": "add",
+                      "value": 30
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_extra_study",
+        "text": "考前突击复习（消耗20快乐，智力临时+10）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "happiness",
+                "operator": ">=",
+                "value": 20
+              }
+            ]
+          },
+          "disabledText": "（快乐值不足20）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "subtract",
+              "value": 20
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 20
+            },
+            {
+              "type": "conditional",
+              "condition": {
+                "rules": [
+                  {
+                    "type": "expression",
+                    "expression": "intelligence + 10 >= 70"
+                  }
+                ]
+              },
+              "trueEffects": [
+                {
+                  "type": "modifyTag",
+                  "operation": "set",
+                  "tag": "education",
+                  "value": "bachelor"
+                },
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "intelligence",
+                  "operator": "add",
+                  "value": 5
+                },
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "reputation",
+                  "operator": "add",
+                  "value": 15
+                }
+              ],
+              "falseEffects": [
+                {
+                  "type": "modifyTag",
+                  "operation": "set",
+                  "tag": "education",
+                  "value": "bachelor"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_give_up",
+        "text": "放弃高考，直接工作",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyTag",
+              "operation": "set",
+              "tag": "occupation",
+              "value": "worker"
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "add",
+              "value": 5000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "subtract",
+              "value": 10
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "subtract",
+              "value": 20
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "eventId": "evt_modern_edu_004_graduate",
+    "packId": "modern-life",
+    "eventName": "大学毕业",
+    "category": "milestone",
+    "priority": 2,
+
+    "trigger": {
+      "time": {
+        "type": "exact",
+        "exactValue": 22
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "tag",
+            "tag": "education",
+            "operator": "equals",
+            "value": "bachelor"
+          },
+          {
+            "type": "tag",
+            "tag": "occupation",
+            "operator": "equals",
+            "value": "student"
+          }
+        ]
+      },
+      "probability": {
+        "base": 1.0
+      },
+      "limits": {
+        "maxTriggers": 1,
+        "cooldown": 0,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "大学毕业",
+      "description": "四年的大学生活结束了，你顺利毕业。现在面临人生的新选择。",
+      "media": {
+        "image": null
+      }
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_work",
+        "text": "找工作",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyTag",
+              "operation": "set",
+              "tag": "occupation",
+              "value": "office_worker"
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "add",
+              "value": 10000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 10
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_postgraduate",
+        "text": "继续读研",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "intelligence",
+                "operator": ">=",
+                "value": 60
+              }
+            ]
+          },
+          "disabledText": "（需要智力≥60）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "intelligence",
+              "operator": "add",
+              "value": 10
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 20
+            },
+            {
+              "type": "delayed",
+              "delay": 3,
+              "effects": [
+                {
+                  "type": "modifyTag",
+                  "operation": "set",
+                  "tag": "education",
+                  "value": "master"
+                },
+                {
+                  "type": "modifyTag",
+                  "operation": "set",
+                  "tag": "occupation",
+                  "value": "office_worker"
+                },
+                {
+                  "type": "modifyAttribute",
+                  "attribute": "reputation",
+                  "operator": "add",
+                  "value": 20
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_startup",
+        "text": "创业",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 20000
+              },
+              {
+                "type": "attribute",
+                "attribute": "charisma",
+                "operator": ">=",
+                "value": 50
+              }
+            ]
+          },
+          "disabledText": "（需要财富≥20000且魅力≥50）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyTag",
+              "operation": "set",
+              "tag": "occupation",
+              "value": "entrepreneur"
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 20000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 40
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 15
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "probability": 0.3,
+                  "effects": [
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "wealth",
+                      "operator": "add",
+                      "value": 100000
+                    },
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "reputation",
+                      "operator": "add",
+                      "value": 50
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.5,
+                  "effects": [
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "wealth",
+                      "operator": "add",
+                      "value": 10000
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.2,
+                  "effects": [
+                    {
+                      "type": "modifyAttribute",
+                      "attribute": "wealth",
+                      "operator": "subtract",
+                      "value": 10000
+                    },
+                    {
+                      "type": "modifyTag",
+                      "operation": "set",
+                      "tag": "occupation",
+                      "value": "unemployed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

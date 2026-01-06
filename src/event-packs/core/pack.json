@@ -1,0 +1,36 @@
+{
+  "packId": "core",
+  "metadata": {
+    "name": "核心事件包",
+    "description": "通用的基础事件，适用于所有主题",
+    "version": "1.0.0",
+    "author": "NewLife Team",
+    "tags": ["core", "universal", "essential"],
+    "thumbnail": null
+  },
+
+  "dependencies": {
+    "requiredPacks": [],
+    "conflictPacks": [],
+    "optionalPacks": []
+  },
+
+  "requiredAttributes": [
+    "health",
+    "happiness"
+  ],
+
+  "requiredTags": [],
+
+  "activation": {
+    "autoActivate": true,
+    "activationCondition": null,
+    "deactivationCondition": null
+  },
+
+  "events": [],
+
+  "endings": [],
+
+  "achievements": []
+}

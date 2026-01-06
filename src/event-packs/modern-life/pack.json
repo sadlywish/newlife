@@ -1,0 +1,108 @@
+{
+  "packId": "modern-life",
+  "metadata": {
+    "name": "现代人生",
+    "description": "现代社会的人生事件，包括教育、职业、感情等方面",
+    "version": "1.0.0",
+    "author": "NewLife Team",
+    "tags": ["modern", "realistic", "society", "life"],
+    "thumbnail": null
+  },
+
+  "dependencies": {
+    "requiredPacks": ["core"],
+    "conflictPacks": ["fantasy-rpg", "zombie-survival"],
+    "optionalPacks": ["supernatural", "romance-expansion"]
+  },
+
+  "requiredAttributes": [
+    "intelligence",
+    "charisma",
+    "wealth"
+  ],
+
+  "requiredTags": [
+    "education",
+    "occupation",
+    "marital_status"
+  ],
+
+  "activation": {
+    "autoActivate": false,
+    "activationCondition": null,
+    "deactivationCondition": null
+  },
+
+  "events": [],
+
+  "endings": [
+    {
+      "endingId": "modern_success",
+      "name": "人生赢家",
+      "description": "你在现代社会取得了巨大成功，拥有财富、地位和幸福家庭",
+      "condition": {
+        "operator": "AND",
+        "rules": [
+          {"type": "attribute", "attribute": "wealth", "operator": ">=", "value": 500000},
+          {"type": "attribute", "attribute": "happiness", "operator": ">=", "value": 70},
+          {"type": "tag", "tag": "marital_status", "operator": "equals", "value": "married"},
+          {"type": "tag", "tag": "education", "operator": "in", "value": ["bachelor", "master", "phd"]}
+        ]
+      },
+      "priority": 8
+    },
+    {
+      "endingId": "modern_workaholic",
+      "name": "工作狂",
+      "description": "你把一生都献给了工作，虽然事业有成，但失去了许多",
+      "condition": {
+        "operator": "AND",
+        "rules": [
+          {"type": "attribute", "attribute": "wealth", "operator": ">=", "value": 300000},
+          {"type": "attribute", "attribute": "stress", "operator": ">=", "value": 70},
+          {"type": "tag", "tag": "marital_status", "operator": "equals", "value": "single"}
+        ]
+      },
+      "priority": 6
+    }
+  ],
+
+  "achievements": [
+    {
+      "achievementId": "modern_graduate",
+      "name": "大学毕业",
+      "description": "获得大学学位",
+      "icon": "🎓",
+      "condition": {
+        "rules": [
+          {"type": "tag", "tag": "education", "operator": "in", "value": ["bachelor", "master", "phd"]}
+        ]
+      },
+      "points": 20
+    },
+    {
+      "achievementId": "modern_entrepreneur",
+      "name": "创业者",
+      "description": "成为企业家",
+      "icon": "💼",
+      "condition": {
+        "rules": [
+          {"type": "tag", "tag": "occupation", "operator": "equals", "value": "entrepreneur"}
+        ]
+      },
+      "points": 40
+    },
+    {
+      "achievementId": "modern_millionaire",
+      "name": "百万富翁",
+      "description": "积累财富超过100万",
+      "icon": "💰",
+      "condition": {
+        "rules": [
+          {"type": "attribute", "attribute": "wealth", "operator": ">=", "value": 1000000}
+        ]
+      },
+      "points": 50
+    }
+  ]
+}
