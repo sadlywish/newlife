@@ -45,12 +45,10 @@ export class ControlPanel {
         ` : ''}
 
         <div class="control-group game-controls">
-          <!-- 继续按钮已隐藏，系统会自动推进时间和事件 -->
           <button
             class="control-button btn-next"
             id="btn-next"
             ${isPlaying ? '' : 'disabled'}
-            style="display: none;"
           >
             <span class="button-icon">▶️</span>
             <span class="button-label">继续</span>
