@@ -53,6 +53,47 @@ function copyFile(src, dest) {
   log(`  复制: ${src} -> ${dest}`, 'blue');
 }
 
+// 合并事件文件到 pack.json
+function mergeEventsIntoPack(packDir) {
+  const packJsonPath = path.join(packDir, 'pack.json');
+
+  if (!fs.existsSync(packJsonPath)) {
+    log(`  警告: pack.json 不存在于 ${packDir}`, 'yellow');
+    return;
+  }
+
+  const pack = JSON.parse(fs.readFileSync(packJsonPath, 'utf8'));
+  let totalEvents = 0;
+
+  // 加载主事件文件 (events.json)
+  const eventsJsonPath = path.join(packDir, 'events.json');
+  if (fs.existsSync(eventsJsonPath)) {
+    const events = JSON.parse(fs.readFileSync(eventsJsonPath, 'utf8'));
+    pack.events = events;
+    totalEvents += events.length;
+    log(`  合并 events.json: ${events.length} 个事件`, 'blue');
+  }
+
+  // 加载 events 目录下的所有事件文件
+  const eventsDir = path.join(packDir, 'events');
+  if (fs.existsSync(eventsDir) && fs.statSync(eventsDir).isDirectory()) {
+    const eventFiles = fs.readdirSync(eventsDir);
+    for (const file of eventFiles) {
+      if (file.endsWith('.json')) {
+        const filePath = path.join(eventsDir, file);
+        const events = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+        pack.events = pack.events.concat(events);
+        totalEvents += events.length;
+        log(`  合并 events/${file}: ${events.length} 个事件`, 'blue');
+      }
+    }
+  }
+
+  // 写回 pack.json
+  fs.writeFileSync(packJsonPath, JSON.stringify(pack, null, 2));
+  log(`  ✓ 卡包 ${path.basename(packDir)} 合并完成，共 ${totalEvents} 个事件`, 'green');
+}
+
 // 主构建流程
 async function build() {
   try {
@@ -61,8 +102,21 @@ async function build() {
     // 1. 清理 dist 目录
     log('\n📦 清理 dist 目录...', 'yellow');
     if (fs.existsSync('dist')) {
-      fs.rmSync('dist', { recursive: true, force: true });
-      log('  已清理 dist 目录', 'blue');
+      try {
+        fs.rmSync('dist', { recursive: true, force: true });
+        log('  已清理 dist 目录', 'blue');
+      } catch (error) {
+        log(`  警告: 无法删除 dist 目录，尝试继续构建...`, 'yellow');
+        // 尝试清理子目录
+        try {
+          const entries = fs.readdirSync('dist');
+          for (const entry of entries) {
+            fs.rmSync(path.join('dist', entry), { recursive: true, force: true });
+          }
+        } catch (e) {
+          // 忽略错误，继续构建
+        }
+      }
     }
 
     // 2. 编译 TypeScript
@@ -84,7 +138,12 @@ async function build() {
     copyDir('src/event-packs/core', 'dist/event-packs/core');
     copyDir('src/event-packs/modern-life', 'dist/event-packs/modern-life');
 
-    // 6. 创建 package.json（用于发布）
+    // 6. 合并事件文件到 pack.json
+    log('\n🔗 合并事件文件...', 'yellow');
+    mergeEventsIntoPack('dist/event-packs/core');
+    mergeEventsIntoPack('dist/event-packs/modern-life');
+
+    // 7. 创建 package.json（用于发布）
     log('\n📝 创建 package.json...', 'yellow');
     const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
     const distPackageJson = {
@@ -101,7 +160,7 @@ async function build() {
     fs.writeFileSync('dist/package.json', JSON.stringify(distPackageJson, null, 2));
     log('  package.json 已创建', 'blue');
 
-    // 7. 复制 README（如果存在）
+    // 8. 复制 README（如果存在）
     if (fs.existsSync('README.md')) {
       copyFile('README.md', 'dist/README.md');
     }
