@@ -157,12 +157,12 @@
         "defaultValue": "infant",
         "autoUpdate": {
           "rules": [
-            {"condition": "age >= 0 && age <= 3", "value": "infant"},
-            {"condition": "age >= 4 && age <= 12", "value": "child"},
-            {"condition": "age >= 13 && age <= 17", "value": "teenager"},
-            {"condition": "age >= 18 && age <= 30", "value": "young_adult"},
-            {"condition": "age >= 31 && age <= 50", "value": "adult"},
-            {"condition": "age >= 51 && age <= 65", "value": "middle_aged"},
+            {"condition": "age >= 0 and age <= 3", "value": "infant"},
+            {"condition": "age >= 4 and age <= 12", "value": "child"},
+            {"condition": "age >= 13 and age <= 17", "value": "teenager"},
+            {"condition": "age >= 18 and age <= 30", "value": "young_adult"},
+            {"condition": "age >= 31 and age <= 50", "value": "adult"},
+            {"condition": "age >= 51 and age <= 65", "value": "middle_aged"},
             {"condition": "age >= 66", "value": "elderly"}
           ]
         }
