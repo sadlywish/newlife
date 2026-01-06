@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人生模拟器 - NewLife Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 头部 -->
+    <header class="app-header">
+      <h1 class="app-title">人生模拟器</h1>
+      <p class="app-subtitle">NewLife Simulator</p>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="app-main">
+      <!-- 左侧：状态面板 -->
+      <aside class="sidebar sidebar-left">
+        <div id="status-panel"></div>
+      </aside>
+
+      <!-- 中间：事件面板 -->
+      <section class="main-content">
+        <div id="event-panel"></div>
+      </section>
+
+      <!-- 右侧：控制面板（可选，暂时放在底部） -->
+    </main>
+
+    <!-- 底部：控制面板 -->
+    <footer class="app-footer">
+      <div id="control-panel"></div>
+    </footer>
+
+    <!-- 消息提示区域 -->
+    <div id="message-area" class="message-area"></div>
+
+    <!-- 加载遮罩 -->
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">加载中...</p>
+    </div>
+  </div>
+
+  <!-- 主脚本 -->
+  <script type="module" src="../dist/ui/main.js"></script>
+</body>
+</html>
