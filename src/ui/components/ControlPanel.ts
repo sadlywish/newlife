@@ -35,44 +35,7 @@ export class ControlPanel {
 
     this.container.innerHTML = `
       <div class="control-panel">
-        <div class="control-group game-controls">
-          <!-- 下一步按钮已隐藏，系统会自动推进时间和事件 -->
-          <button
-            class="control-button btn-next"
-            id="btn-next"
-            ${isPlaying ? '' : 'disabled'}
-            style="display: none;"
-          >
-            <span class="button-icon">⏭</span>
-            <span class="button-label">下一步</span>
-          </button>
-
-          <button
-            class="control-button btn-pause"
-            id="btn-pause"
-            ${isPlaying ? '' : 'disabled'}
-          >
-            <span class="button-icon">${isPlaying ? '⏸' : '▶'}</span>
-            <span class="button-label">${isPlaying ? '暂停' : '继续'}</span>
-          </button>
-        </div>
-
-        <div class="control-group file-controls">
-          <button class="control-button btn-save" id="btn-save" ${isEnded ? 'disabled' : ''}>
-            <span class="button-icon">💾</span>
-            <span class="button-label">保存</span>
-          </button>
-
-          <button class="control-button btn-load" id="btn-load">
-            <span class="button-icon">📁</span>
-            <span class="button-label">加载</span>
-          </button>
-
-          <button class="control-button btn-new" id="btn-new">
-            <span class="button-icon">🆕</span>
-            <span class="button-label">新游戏</span>
-          </button>
-        </div>
+        <h3>控制面板</h3>
 
         ${isEnded ? `
           <div class="game-ended-notice">
@@ -80,6 +43,45 @@ export class ControlPanel {
             <span class="notice-text">游戏已结束</span>
           </div>
         ` : ''}
+
+        <div class="control-group game-controls">
+          <!-- 继续按钮已隐藏，系统会自动推进时间和事件 -->
+          <button
+            class="control-button btn-next"
+            id="btn-next"
+            ${isPlaying ? '' : 'disabled'}
+            style="display: none;"
+          >
+            <span class="button-icon">▶️</span>
+            <span class="button-label">继续</span>
+          </button>
+
+          <button
+            class="control-button btn-pause"
+            id="btn-pause"
+            ${isPlaying ? '' : 'disabled'}
+          >
+            <span class="button-icon">${isPlaying ? '⏸️' : '▶️'}</span>
+            <span class="button-label">${isPlaying ? '暂停' : '继续'}</span>
+          </button>
+        </div>
+
+        <div class="control-group file-controls">
+          <button class="control-button btn-new" id="btn-new">
+            <span class="button-icon">🆕</span>
+            <span class="button-label">新游戏</span>
+          </button>
+
+          <button class="control-button btn-save" id="btn-save" ${isEnded ? 'disabled' : ''}>
+            <span class="button-icon">💾</span>
+            <span class="button-label">保存游戏</span>
+          </button>
+
+          <button class="control-button btn-load" id="btn-load">
+            <span class="button-icon">📁</span>
+            <span class="button-label">读取存档</span>
+          </button>
+        </div>
       </div>
     `;
 
