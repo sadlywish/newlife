@@ -3,7 +3,7 @@
  * 初始化并启动游戏界面
  */
 
-import { GameUI } from './GameUI';
+import { GameUI } from './GameUI.js';
 
 // 等待 DOM 加载完成
 document.addEventListener('DOMContentLoaded', async () => {

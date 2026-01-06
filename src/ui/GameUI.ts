@@ -4,11 +4,11 @@
  */
 
 import { GameFacade, GameInitializer } from '../application';
-import { BrowserConfigLoader } from './loaders/BrowserConfigLoader';
-import { BrowserSaveStorage } from './loaders/BrowserSaveStorage';
-import { StatusPanel } from './components/StatusPanel';
-import { EventPanel } from './components/EventPanel';
-import { ControlPanel, ControlPanelCallbacks } from './components/ControlPanel';
+import { BrowserConfigLoader } from './loaders/BrowserConfigLoader.js';
+import { BrowserSaveStorage } from './loaders/BrowserSaveStorage.js';
+import { StatusPanel } from './components/StatusPanel.js';
+import { EventPanel } from './components/EventPanel.js';
+import { ControlPanel, ControlPanelCallbacks } from './components/ControlPanel.js';
 
 /**
  * 游戏 UI 配置
