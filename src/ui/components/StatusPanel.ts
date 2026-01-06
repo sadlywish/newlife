@@ -3,8 +3,8 @@
  * 显示角色属性、标签、时间等状态信息
  */
 
-import { GameFacade } from '../../application';
-import { AttributeDefinition, TagDefinition } from '@types';
+import { GameFacade } from '../../application/index.js';
+import { AttributeDefinition, TagDefinition } from '../../types/index.js';
 
 export class StatusPanel {
   private container: HTMLElement;

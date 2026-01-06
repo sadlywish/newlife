@@ -3,7 +3,7 @@
  * 提供游戏控制按钮：保存、加载、下一步等
  */
 
-import { GameFacade } from '../../application';
+import { GameFacade } from '../../application/index.js';
 
 export interface ControlPanelCallbacks {
   onNextStep?: () => void;

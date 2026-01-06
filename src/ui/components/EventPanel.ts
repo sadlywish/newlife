@@ -3,8 +3,8 @@
  * 显示当前事件和选项
  */
 
-import { GameFacade, EventExecutionResult } from '../../application';
-import { EventDefinition, EventChoice } from '@types';
+import { GameFacade, EventExecutionResult } from '../../application/index.js';
+import { EventDefinition, EventChoice } from '../../types/index.js';
 
 export class EventPanel {
   private container: HTMLElement;

@@ -7,10 +7,10 @@ import {
   EventPack,
   PackValidationResult,
   ActivateResult,
-} from '@types';
-import { GameConfig } from '@types';
-import { RuntimeState } from '@types';
-import { EventDefinition } from '@types';
+} from '../types/index.js';
+import { GameConfig } from '../types/index.js';
+import { RuntimeState } from '../types/index.js';
+import { EventDefinition } from '../types/index.js';
 import { ConditionEvaluator } from './ConditionEvaluator';
 
 /**

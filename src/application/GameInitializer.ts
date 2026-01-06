@@ -3,15 +3,15 @@
  * 负责加载配置文件、事件包，并初始化所有核心引擎组件
  */
 
-import { GameConfig, EventPack } from '@types';
-import { RuntimeState } from '@types';
+import { GameConfig, EventPack } from '../types/index.js';
+import { RuntimeState } from '../types/index.js';
 import {
   ConditionEvaluator,
   EffectApplicator,
   TimeSystem,
   PackManager,
   EventEngine,
-} from '../core';
+} from '../core/index.js';
 import { StateManager } from './StateManager';
 
 /**

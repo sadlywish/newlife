@@ -21,7 +21,7 @@ export {
   GameFacade,
   GameInitializer,
   StateManager,
-} from '../application';
+} from '../application/index.js';
 
 export type {
   GameConfig,
@@ -29,4 +29,4 @@ export type {
   EventPack,
   RuntimeState,
   SaveInfo,
-} from '@types';
+} from '../types/index.js';

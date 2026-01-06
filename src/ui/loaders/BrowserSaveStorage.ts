@@ -3,7 +3,7 @@
  * 使用 localStorage 存储游戏存档
  */
 
-import { SaveStorage } from '../../application';
+import { SaveStorage } from '../../application/index.js';
 
 /**
  * 浏览器存储类

@@ -28,9 +28,9 @@ export {
   TimeSystem,
   PackManager,
   EventEngine,
-} from '../core';
+} from '../core/index.js';
 
-export type { EventExecutionResult, EventSelectionResult } from '../core';
+export type { EventExecutionResult, EventSelectionResult } from '../core/index.js';
 
 // 重新导出常用类型
 export type {
@@ -45,4 +45,4 @@ export type {
   EndingDefinition,
   AchievementDefinition,
   TimeAdvanceResult,
-} from '@types';
+} from '../types/index.js';

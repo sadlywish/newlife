@@ -11,9 +11,9 @@ import {
   GameSnapshot,
   SaveInfo,
   DelayedEffectRecord,
-} from '@types';
-import { GameConfig } from '@types';
-import { ActivePack } from '@types';
+} from '../types/index.js';
+import { GameConfig } from '../types/index.js';
+import { ActivePack } from '../types/index.js';
 
 /**
  * 可序列化的实体状态（用于 JSON）

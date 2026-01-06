@@ -18,7 +18,7 @@ export type {
   AttributeDefinition,
   TagDefinition,
   ResourceDefinition,
-} from '@types';
+} from '../types/index.js';
 
 export type {
   EventDefinition,
@@ -26,7 +26,7 @@ export type {
   EventChoice,
   EventOutcome,
   EventContent,
-} from '@types';
+} from '../types/index.js';
 
 export type {
   Effect,
@@ -37,7 +37,7 @@ export type {
   ConditionalEffect,
   RandomEffect,
   DelayedEffect,
-} from '@types';
+} from '../types/index.js';
 
 export type {
   Condition,
@@ -47,7 +47,7 @@ export type {
   EventHistoryRule,
   ResourceRule,
   ExpressionRule,
-} from '@types';
+} from '../types/index.js';
 
 export type {
   EventPack,
@@ -56,7 +56,7 @@ export type {
   PackValidationResult,
   ActivePack,
   ActivateResult,
-} from '@types';
+} from '../types/index.js';
 
 export type {
   RuntimeState,
@@ -66,4 +66,4 @@ export type {
   UnlockedContent,
   TimeAdvanceResult,
   GameSnapshot,
-} from '@types';
+} from '../types/index.js';

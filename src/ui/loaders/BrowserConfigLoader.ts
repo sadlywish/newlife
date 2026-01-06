@@ -3,8 +3,8 @@
  * 从 HTTP 或本地路径加载游戏配置和事件包
  */
 
-import { GameConfig, EventPack } from '@types';
-import { ConfigLoader } from '../../application';
+import { GameConfig, EventPack } from '../../types/index.js';
+import { ConfigLoader } from '../../application/index.js';
 
 /**
  * 浏览器配置加载器类

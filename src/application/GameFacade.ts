@@ -11,7 +11,7 @@ import {
   SaveInfo,
   EndingDefinition,
   AchievementDefinition,
-} from '@types';
+} from '../types/index.js';
 import {
   ConditionEvaluator,
   TimeSystem,
@@ -19,7 +19,7 @@ import {
   EventEngine,
   EventExecutionResult,
   EventSelectionResult,
-} from '../core';
+} from '../core/index.js';
 import { StateManager, SaveStorage } from './StateManager';
 import { GameInitializationResult } from './GameInitializer';
 

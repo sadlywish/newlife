@@ -10,8 +10,8 @@ import {
   AttributeDefinition,
   AttributeDecay,
   AttributeAutoIncrement,
-} from '@types';
-import { RuntimeState, DelayedEffectRecord, TimeAdvanceResult } from '@types';
+} from '../types/index.js';
+import { RuntimeState, DelayedEffectRecord, TimeAdvanceResult } from '../types/index.js';
 import { EffectApplicator } from './EffectApplicator';
 
 /**

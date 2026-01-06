@@ -8,10 +8,10 @@ import {
   EventChoice,
   EventOutcome,
   TimeTrigger,
-} from '@types';
-import { GameConfig } from '@types';
-import { RuntimeState, EventHistory } from '@types';
-import { Probability } from '@types';
+} from '../types/index.js';
+import { GameConfig } from '../types/index.js';
+import { RuntimeState, EventHistory } from '../types/index.js';
+import { Probability } from '../types/index.js';
 import { ConditionEvaluator } from './ConditionEvaluator';
 import { EffectApplicator } from './EffectApplicator';
 import { PackManager } from './PackManager';

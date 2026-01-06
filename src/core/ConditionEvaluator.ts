@@ -12,8 +12,8 @@ import {
   EventHistoryRule,
   ResourceRule,
   ExpressionRule,
-} from '@types';
-import { RuntimeState, EntityState, EventHistory } from '@types';
+} from '../types/index.js';
+import { RuntimeState, EntityState, EventHistory } from '../types/index.js';
 
 /**
  * 条件评估器类

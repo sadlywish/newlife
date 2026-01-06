@@ -17,8 +17,8 @@ import {
   DelayedEffect,
   ActivatePackEffect,
   DeactivatePackEffect,
-} from '@types';
-import { RuntimeState, DelayedEffectRecord } from '@types';
+} from '../types/index.js';
+import { RuntimeState, DelayedEffectRecord } from '../types/index.js';
 import { ConditionEvaluator } from './ConditionEvaluator';
 
 /**

@@ -3,7 +3,7 @@
  * 协调所有 UI 组件并管理游戏流程
  */
 
-import { GameFacade, GameInitializer } from '../application';
+import { GameFacade, GameInitializer } from '../application/index.js';
 import { BrowserConfigLoader } from './loaders/BrowserConfigLoader.js';
 import { BrowserSaveStorage } from './loaders/BrowserSaveStorage.js';
 import { StatusPanel } from './components/StatusPanel.js';
