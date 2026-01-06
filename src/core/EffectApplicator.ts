@@ -114,18 +114,24 @@ export class EffectApplicator {
     }
 
     let newValue: number;
+    let actualChange: number;
+
     switch (effect.operator) {
       case 'add':
         newValue = currentValue + changeValue;
+        actualChange = changeValue;
         break;
       case 'subtract':
         newValue = currentValue - changeValue;
+        actualChange = -changeValue;
         break;
       case 'multiply':
         newValue = currentValue * changeValue;
+        actualChange = newValue - currentValue;
         break;
       case 'set':
         newValue = changeValue;
+        actualChange = newValue - currentValue;
         break;
       default:
         throw new Error(`Unknown attribute operator: ${effect.operator}`);
@@ -137,7 +143,7 @@ export class EffectApplicator {
       effectType: 'modifyAttribute',
       success: true,
       changes: {
-        attributes: { [effect.attribute]: newValue },
+        attributes: { [effect.attribute]: actualChange },
       },
     };
   }
