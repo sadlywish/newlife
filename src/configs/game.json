@@ -9,10 +9,10 @@
 
   "timeConfig": {
     "timeUnit": "year",
-    "timeUnitLabel": "岁",
-    "startTime": 0,
-    "endTime": 100,
-    "timeDisplayFormat": "{time}岁"
+    "timeUnitLabel": "年",
+    "startTime": 2000,
+    "endTime": 2100,
+    "timeDisplayFormat": "{time}年"
   },
 
   "entitySchema": {
@@ -25,11 +25,7 @@
         "minValue": 0,
         "maxValue": 150,
         "displayMode": "number",
-        "description": "角色的当前年龄",
-        "autoIncrement": {
-          "rate": 1,
-          "perTimeUnit": 1
-        }
+        "description": "角色的当前年龄（岁）"
       },
       {
         "id": "health",

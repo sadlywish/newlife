@@ -256,10 +256,32 @@ export class GameUI {
     if (selectedEvents.length > 0) {
       // 显示第一个事件
       const event = selectedEvents[0]!;
-      this.eventPanel.showEvent(event);
 
-      if (forcedEvent) {
-        this.showMessage(`触发强制事件: ${event.eventName}`, 'info');
+      // 检查事件是否有选项
+      const choices = this.game.getEventChoices(event.eventId);
+
+      if (choices.length === 0) {
+        // 无选项事件，自动执行并继续
+        try {
+          this.game.executeEvent(event.eventId);
+          this.showMessage(event.eventName, 'info');
+
+          // 更新界面
+          this.updateUI();
+
+          // 继续检查下一个事件
+          this.checkAndShowEvents();
+        } catch (error) {
+          console.error('Error executing event:', error);
+          this.showMessage(`执行事件失败: ${error}`, 'error');
+        }
+      } else {
+        // 有选项的事件，显示给用户选择
+        this.eventPanel.showEvent(event);
+
+        if (forcedEvent) {
+          this.showMessage(`触发强制事件: ${event.eventName}`, 'info');
+        }
       }
     } else {
       // 没有事件时，清空事件面板

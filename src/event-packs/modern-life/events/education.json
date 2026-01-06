@@ -8,12 +8,18 @@
 
     "trigger": {
       "time": {
-        "type": "exact",
-        "exactValue": 6
+        "type": "range",
+        "value": [2000, 2100]
       },
       "conditions": {
         "operator": "AND",
         "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": "==",
+            "value": 6
+          },
           {
             "type": "tag",
             "tag": "education",
@@ -77,12 +83,18 @@
 
     "trigger": {
       "time": {
-        "type": "exact",
-        "exactValue": 12
+        "type": "range",
+        "value": [2000, 2100]
       },
       "conditions": {
         "operator": "AND",
         "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": "==",
+            "value": 12
+          },
           {
             "type": "tag",
             "tag": "education",
@@ -140,12 +152,18 @@
 
     "trigger": {
       "time": {
-        "type": "exact",
-        "exactValue": 15
+        "type": "range",
+        "value": [2000, 2100]
       },
       "conditions": {
         "operator": "AND",
         "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": "==",
+            "value": 15
+          },
           {
             "type": "tag",
             "tag": "education",
@@ -209,12 +227,18 @@
 
     "trigger": {
       "time": {
-        "type": "exact",
-        "exactValue": 18
+        "type": "range",
+        "value": [2000, 2100]
       },
       "conditions": {
         "operator": "AND",
         "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": "==",
+            "value": 18
+          },
           {
             "type": "tag",
             "tag": "education",
@@ -448,12 +472,18 @@
 
     "trigger": {
       "time": {
-        "type": "exact",
-        "exactValue": 22
+        "type": "range",
+        "value": [2000, 2100]
       },
       "conditions": {
         "operator": "AND",
         "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": "==",
+            "value": 22
+          },
           {
             "type": "tag",
             "tag": "education",

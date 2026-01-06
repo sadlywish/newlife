@@ -63,15 +63,21 @@ function mergeEventsIntoPack(packDir) {
   }
 
   const pack = JSON.parse(fs.readFileSync(packJsonPath, 'utf8'));
+  pack.events = []; // 重置事件数组
   let totalEvents = 0;
 
-  // 加载主事件文件 (events.json)
-  const eventsJsonPath = path.join(packDir, 'events.json');
-  if (fs.existsSync(eventsJsonPath)) {
-    const events = JSON.parse(fs.readFileSync(eventsJsonPath, 'utf8'));
-    pack.events = events;
-    totalEvents += events.length;
-    log(`  合并 events.json: ${events.length} 个事件`, 'blue');
+  // 加载卡包根目录下的所有 .json 事件文件（排除 pack.json）
+  const rootFiles = fs.readdirSync(packDir);
+  for (const file of rootFiles) {
+    if (file.endsWith('.json') && file !== 'pack.json') {
+      const filePath = path.join(packDir, file);
+      if (fs.statSync(filePath).isFile()) {
+        const events = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+        pack.events = pack.events.concat(events);
+        totalEvents += events.length;
+        log(`  合并 ${file}: ${events.length} 个事件`, 'blue');
+      }
+    }
   }
 
   // 加载 events 目录下的所有事件文件

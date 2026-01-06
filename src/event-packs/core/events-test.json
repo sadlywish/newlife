@@ -1,0 +1,380 @@
+[
+  {
+    "eventId": "evt_test_001_training",
+    "packId": "core",
+    "eventName": "体能训练",
+    "category": "random",
+    "priority": 6,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [2000, 2100]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": ">=",
+            "value": 10
+          },
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": "<=",
+            "value": 40
+          },
+          {
+            "type": "attribute",
+            "attribute": "strength",
+            "operator": "<",
+            "value": 80
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.2
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 3,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "体能训练",
+      "description": "你想提升自己的身体素质。是加入健身房，还是自己在家训练？"
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_gym",
+        "text": "加入健身房（花费1000元，力量+15，体质+10）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 1000
+              }
+            ]
+          },
+          "disabledText": "（财富不足1000元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 1000
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "strength",
+              "operator": "add",
+              "value": 15
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "health",
+              "operator": "add",
+              "value": 10
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 5
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_home",
+        "text": "在家自己训练（免费，力量+8，体质+5）",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "strength",
+              "operator": "add",
+              "value": 8
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "health",
+              "operator": "add",
+              "value": 5
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 3
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_ignore",
+        "text": "算了，不练了",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "subtract",
+              "value": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "eventId": "evt_test_002_study",
+    "packId": "core",
+    "eventName": "学习机会",
+    "category": "random",
+    "priority": 6,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [2000, 2100]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": ">=",
+            "value": 8
+          },
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": "<=",
+            "value": 50
+          },
+          {
+            "type": "attribute",
+            "attribute": "intelligence",
+            "operator": "<",
+            "value": 90
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.25
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 2,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "学习机会",
+      "description": "你发现了一些提升自己知识的机会。选择学习什么？"
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_online_course",
+        "text": "参加在线课程（花费500元，智力+12）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 500
+              }
+            ]
+          },
+          "disabledText": "（财富不足500元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 500
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "intelligence",
+              "operator": "add",
+              "value": 12
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 5
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_library",
+        "text": "去图书馆自学（免费，智力+6）",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "intelligence",
+              "operator": "add",
+              "value": 6
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "add",
+              "value": 2
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_skip",
+        "text": "没时间学习",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 5
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "eventId": "evt_test_003_social",
+    "packId": "core",
+    "eventName": "社交活动",
+    "category": "random",
+    "priority": 7,
+
+    "trigger": {
+      "time": {
+        "type": "range",
+        "value": [2000, 2100]
+      },
+      "conditions": {
+        "operator": "AND",
+        "rules": [
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": ">=",
+            "value": 15
+          },
+          {
+            "type": "attribute",
+            "attribute": "age",
+            "operator": "<=",
+            "value": 60
+          }
+        ]
+      },
+      "probability": {
+        "base": 0.3
+      },
+      "limits": {
+        "maxTriggers": -1,
+        "cooldown": 1,
+        "mutexGroup": null
+      }
+    },
+
+    "content": {
+      "title": "社交活动",
+      "description": "朋友邀请你参加一个社交聚会。你要去吗？"
+    },
+
+    "choices": [
+      {
+        "choiceId": "choice_attend",
+        "text": "参加聚会（花费300元，魅力+8，快乐+10）",
+        "enabled": {
+          "conditions": {
+            "rules": [
+              {
+                "type": "attribute",
+                "attribute": "wealth",
+                "operator": ">=",
+                "value": 300
+              }
+            ]
+          },
+          "disabledText": "（财富不足300元）"
+        },
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "wealth",
+              "operator": "subtract",
+              "value": 300
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "charisma",
+              "operator": "add",
+              "value": 8
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "add",
+              "value": 10
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "subtract",
+              "value": 5
+            }
+          ]
+        }
+      },
+      {
+        "choiceId": "choice_decline",
+        "text": "婉拒邀请（压力-3）",
+        "outcome": {
+          "effects": [
+            {
+              "type": "modifyAttribute",
+              "attribute": "stress",
+              "operator": "subtract",
+              "value": 3
+            },
+            {
+              "type": "modifyAttribute",
+              "attribute": "happiness",
+              "operator": "subtract",
+              "value": 5
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

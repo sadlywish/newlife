@@ -37,6 +37,10 @@ export class TimeSystem {
   advanceTime(state: RuntimeState, amount: number = 1): TimeAdvanceResult {
     state.currentTime += amount;
 
+    // 增加年龄属性（时间和年龄同步增长）
+    const currentAge = state.entity.attributes.get('age') || 0;
+    state.entity.attributes.set('age', currentAge + amount);
+
     // 触发延迟效果
     const delayedEffectsTriggered = this.triggerDelayedEffects(state);
 

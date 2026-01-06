@@ -97,15 +97,8 @@ export class EventPanel {
    */
   private renderChoices(choices: EventChoice[]): string {
     if (choices.length === 0) {
-      // 无选项事件，显示继续按钮
-      return `
-        <button
-          class="choice-button"
-          data-choice-id="__continue__"
-        >
-          <span class="choice-text">继续</span>
-        </button>
-      `;
+      // 无选项事件，不显示任何按钮
+      return '';
     }
 
     return choices
@@ -148,7 +141,7 @@ export class EventPanel {
    * 绑定选项点击事件
    */
   private bindChoiceEvents(choices: EventChoice[]): void {
-    // 绑定普通选项
+    // 绑定选项
     choices.forEach(choice => {
       const button = this.container.querySelector(
         `[data-choice-id="${choice.choiceId}"]`
@@ -160,17 +153,6 @@ export class EventPanel {
         });
       }
     });
-
-    // 绑定无选项事件的继续按钮
-    const continueButton = this.container.querySelector(
-      `[data-choice-id="__continue__"]`
-    ) as HTMLButtonElement;
-
-    if (continueButton) {
-      continueButton.addEventListener('click', () => {
-        this.handleChoiceClick('__continue__');
-      });
-    }
   }
 
   /**
@@ -180,17 +162,7 @@ export class EventPanel {
     if (!this.currentEvent) return;
 
     try {
-      // 处理无选项事件的继续按钮
-      if (choiceId === '__continue__') {
-        const result = this.game.executeEvent(this.currentEvent.eventId);
-        if (this.onEventExecuted) {
-          this.onEventExecuted(result);
-        }
-        this.clearEvent();
-        return;
-      }
-
-      // 处理普通选项
+      // 执行事件
       const result = this.game.executeEvent(this.currentEvent.eventId, choiceId);
 
       // 通知事件已执行
