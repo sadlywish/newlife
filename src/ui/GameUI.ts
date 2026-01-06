@@ -397,9 +397,45 @@ export class GameUI {
       if (choices.length === 0) {
         // 无选项事件：执行并显示，但不自动推进到下一个事件
         try {
-          this.game.executeEvent(event.eventId);
+          const result = this.game.executeEvent(event.eventId);
           this.showMessage(event.eventName, 'info');
+
+          // 显示效果变化
+          if (result.effectResults && result.effectResults.length > 0) {
+            result.effectResults.forEach((effectResult: any) => {
+              if (effectResult.success && effectResult.changes) {
+                // 显示属性变化
+                if (effectResult.changes.attributes) {
+                  for (const [attr, value] of Object.entries(effectResult.changes.attributes)) {
+                    const numValue = value as number;
+                    const sign = numValue >= 0 ? '+' : '';
+                    const attrName = this.getAttributeName(attr);
+                    this.showMessage(`${attrName} ${sign}${numValue}`, numValue >= 0 ? 'success' : 'warning');
+                  }
+                }
+
+                // 显示标签变化
+                if (effectResult.changes.tags) {
+                  for (const [tag, value] of Object.entries(effectResult.changes.tags)) {
+                    const tagName = this.getTagName(tag);
+                    if (Array.isArray(value)) {
+                      const labels = value.map(v => this.getTagValueLabel(tag, v));
+                      this.showMessage(`${tagName}: ${labels.join(', ')}`, 'info');
+                    } else {
+                      const valueLabel = this.getTagValueLabel(tag, value as string);
+                      this.showMessage(`${tagName}: ${valueLabel}`, 'info');
+                    }
+                  }
+                }
+              }
+            });
+          }
+
           this.updateUI();
+
+          // 清除事件面板，避免显示空白
+          this.eventPanel.clearEvent();
+
           // 不再递归调用 checkAndShowEvents()，等待用户点击"继续"按钮
         } catch (error) {
           console.error('Error executing event:', error);
