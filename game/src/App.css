@@ -1,0 +1,358 @@
+.app-layout {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.app-content {
+  padding: 16px;
+  min-height: calc(100vh - 32px);
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+}
+
+/* 游戏主布局 - 使用 CSS Grid */
+.game-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr 280px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "header header header"
+    "status events control";
+  gap: 16px;
+  height: calc(100vh - 32px);
+}
+
+.game-header {
+  grid-area: header;
+  text-align: center;
+  color: var(--text-primary);
+  padding: 16px 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.game-header p {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.status-panel-container {
+  grid-area: status;
+  overflow-y: auto;
+}
+
+.event-panel-container {
+  grid-area: events;
+  overflow-y: auto;
+}
+
+.control-panel-container {
+  grid-area: control;
+  overflow-y: auto;
+}
+
+/* 面板通用样式 */
+.panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 20px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+/* 状态面板 */
+.status-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-section {
+  margin-bottom: 8px;
+}
+
+.status-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* 属性项样式 */
+.attribute-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.attribute-item:last-child {
+  border-bottom: none;
+}
+
+.attribute-name {
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.attribute-value {
+  font-size: 15px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 进度条样式 */
+.attribute-progress {
+  margin-top: 4px;
+}
+
+.attribute-progress .ant-progress-bg {
+  background: var(--accent-primary) !important;
+}
+
+/* 事件面板 */
+.event-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.event-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.event-title {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.event-description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+.event-choices {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choice-button {
+  text-align: left;
+  height: auto;
+  padding: 14px 18px;
+  white-space: normal;
+  font-size: 15px;
+  background: var(--bg-tertiary) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.choice-button:hover {
+  background: var(--bg-hover) !important;
+  border-color: var(--accent-primary) !important;
+}
+
+.choice-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 选择结果卡片 */
+.choice-result-card {
+  background: var(--bg-tertiary) !important;
+  border: 1px solid var(--border-color) !important;
+  margin-bottom: 16px;
+}
+
+/* 控制面板 */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-button {
+  width: 100%;
+  height: 44px;
+  font-size: 15px;
+}
+
+/* 背景选择器 */
+.background-selector {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.background-selector-title {
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 40px;
+}
+
+.background-selector-title h1 {
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.background-selector-title p {
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.background-card {
+  cursor: pointer;
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  transition: border-color 0.2s;
+}
+
+.background-card:hover {
+  border-color: var(--accent-primary) !important;
+}
+
+.background-card.selected {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 1px var(--accent-primary);
+}
+
+.background-card .ant-card-head-title {
+  color: var(--text-primary) !important;
+}
+
+/* 选择面板 */
+.selection-panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.selection-panel h3 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.selection-panel p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+/* 消息区域 */
+.message-area {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 消息样式覆盖 */
+.ant-message-notice-content {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* 标签分组 */
+.tag-group {
+  margin-bottom: 16px;
+}
+
+.tag-group-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.tag-group-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 效果标签 */
+.effect-tag {
+  font-size: 14px;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .game-layout {
+    grid-template-columns: 1fr 240px;
+    grid-template-areas:
+      "header header"
+      "events control";
+  }
+
+  .status-panel-container {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "control"
+      "events";
+  }
+
+  .game-layout {
+    gap: 8px;
+  }
+}
