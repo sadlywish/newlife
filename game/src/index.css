@@ -128,6 +128,57 @@ body {
   color: var(--text-secondary) !important;
 }
 
+.ant-modal-body {
+  color: var(--text-primary) !important;
+}
+
+.ant-modal-footer {
+  border-top: 1px solid var(--border-color) !important;
+}
+
+/* 表单样式 */
+.ant-form-item-label > label {
+  color: var(--text-primary) !important;
+  font-size: 15px !important;
+}
+
+.ant-input {
+  background: var(--bg-tertiary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.ant-input:hover,
+.ant-input:focus {
+  border-color: var(--accent-primary) !important;
+}
+
+/* 滑块样式 */
+.ant-slider-rail {
+  background: var(--bg-tertiary) !important;
+}
+
+.ant-slider-track {
+  background: var(--accent-primary) !important;
+}
+
+.ant-slider-handle {
+  border-color: var(--accent-primary) !important;
+}
+
+.ant-slider-mark-text {
+  color: var(--text-secondary) !important;
+}
+
+/* 分割线样式 */
+.ant-divider-inner-text {
+  color: var(--text-secondary) !important;
+}
+
 .ant-list-item {
   border-bottom-color: var(--border-color) !important;
   padding: 14px 0 !important;
