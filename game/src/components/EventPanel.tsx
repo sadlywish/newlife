@@ -162,9 +162,9 @@ export default function EventPanel() {
             {currentEvent.content.title}
           </Title>
 
-          <Card style={{ marginBottom: 16, background: '#f5f5f5' }}>
-            <Paragraph>
-              <Text strong>你的选择: </Text>
+          <Card className="choice-result-card">
+            <Paragraph style={{ color: 'var(--text-secondary)', margin: 0 }}>
+              <Text strong style={{ color: 'var(--text-primary)' }}>你的选择: </Text>
               {selectedChoiceResult.choiceText || '继续'}
             </Paragraph>
           </Card>
